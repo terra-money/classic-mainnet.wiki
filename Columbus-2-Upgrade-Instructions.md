@@ -37,12 +37,12 @@ The [Changelog](https://github.com/terra-project/core/tree/master/CHANGELOG.md) 
         $ terrad export —for-zero-height —height=580000 > columbus-1-genesis-export.json
     2. Verify the SHA256 of the (sorted) generated export file
         $ jq -S -c -M '' columbus-1-genesis-export.json | shasum -a 256
-        7bf6108ee9bae36059340c80be4f33a9711f05c95ee4413be7a8ad91aa320c88 -
+        <TODO: shasum> -
 3. The exported genesis state generated in step (2) must now be modified to include the modified vesting schedules for the several accounts. 
     $ python3 contrib/export/columbus1-to-columbus2.py columbus-1-genesis-export.json contrib/export/i-4-vesting-type-accounts.csv --chain-id=columbus-2 --start-time=2019-05-25T06:00:00Z | jq -S -c -M '' > genesis.json
 4. Verify the SHA256 of the final genesis JSON
     $ sha256sum genesis.json
-    cfa7604bab8e902d7731e46c7e4d439ac5e1e1a2e7716f02bbd4f6a9eeb25a12 genesis.json
+    <TODO: shasum> genesis.json
 5. Reset state
     $ terrad unsafe-reset-all
 6. Restart the node!
