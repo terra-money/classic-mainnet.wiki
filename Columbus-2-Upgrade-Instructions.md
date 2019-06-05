@@ -42,7 +42,7 @@ The [Changelog](https://github.com/terra-project/core/tree/master/CHANGELOG.md) 
 2. Export existing state from `columbus-1`.
     1. Export genesis state to file
         ```
-        terrad export —for-zero-height —height=580000 > columbus-1-genesis-export.json
+        terrad export --for-zero-height --height=580000 > columbus-1-genesis-export.json
         ```
     2. Verify the SHA256 of the (sorted) generated export file
         ```
