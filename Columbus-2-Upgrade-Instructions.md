@@ -23,20 +23,20 @@ The [Changelog](https://github.com/terra-project/core/tree/master/CHANGELOG.md) 
     2. Verify the binary versions
         ```
         $ terracli version --long
-        core: 0.2.0-2-g27cabaf
-        git commit: 27cabafca9309cb0d176dc60f367adbdf5911e9a
+        core: 0.2.0
+        git commit: 694f18b60dbb9709b93dcb03968b8ad7b4760832
         go.sum hash: 66dc7d804e4b546420aa507f5e7f861f0e6ed5de1ee3428276f3e5e0858f37f7
         build tags: netgo ledger
-        go version go1.12.4 linux/amd64
+        go version go1.12.3 darwin/amd64
         ```
         
         ```
         $ terrad version --long
-        core: 0.2.0-2-g27cabaf
-        git commit: 27cabafca9309cb0d176dc60f367adbdf5911e9a
+        core: 0.2.0
+        git commit: 694f18b60dbb9709b93dcb03968b8ad7b4760832
         go.sum hash: 66dc7d804e4b546420aa507f5e7f861f0e6ed5de1ee3428276f3e5e0858f37f7
         build tags: netgo ledger
-        go version go1.12.4 linux/amd64
+        go version go1.12.3 darwin/amd64
         ```
 2. Export existing state from `columbus-1`.
     1. Export genesis state to file
