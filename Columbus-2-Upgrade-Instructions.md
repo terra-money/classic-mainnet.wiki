@@ -58,8 +58,12 @@ The [Changelog](https://github.com/terra-project/core/tree/master/CHANGELOG.md) 
    sha256sum genesis.json
    65fb13b7136e641eb90ccd8fbe67810bf292a0c6b071b975cf73dcc72b3e21fe  genesis.json
    ```
-5. Reset state
+
+5. Copy the final genesis JSON into the `~/.terrad/config/` directory.
+
+6. Reset state
    ```
    terrad unsafe-reset-all
    ```
-6. Restart the node!
+
+7. Restart the node!
