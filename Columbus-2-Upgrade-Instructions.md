@@ -47,7 +47,7 @@ The [Changelog](https://github.com/terra-project/core/tree/master/CHANGELOG.md) 
     2. Verify the SHA256 of the (sorted) generated export file
         ```
         jq -S -c -M '' columbus-1-genesis-export.json | shasum -a 256
-        0516b617d1c4238917553c50fbe33fcef1955cf8dff67b140a5fe135254a020e
+        a538974a229fa1118e0511bb1441f02afcb9c99e0c274ba8a0921ac4fa1a0b0e
         ```
 3. The exported genesis state generated in step (2) must now be modified to include the modified vesting schedules for the several accounts.
     ``` 
@@ -56,7 +56,7 @@ The [Changelog](https://github.com/terra-project/core/tree/master/CHANGELOG.md) 
 4. Verify the SHA256 of the final genesis JSON
    ```
    sha256sum genesis.json
-   8ef99e62d6c24c9f2bb3e67119f52f334786339b3fa50b64aebce575858b0fcc  genesis.json
+   8166ebb40a9f6cab96994d56aa8183e0686f9863d6dd58d00053073cf4a6bb88  genesis.json
    ```
 5. Reset state
    ```
