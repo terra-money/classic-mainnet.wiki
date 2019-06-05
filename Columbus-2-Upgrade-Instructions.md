@@ -23,20 +23,20 @@ The [Changelog](https://github.com/terra-project/core/tree/master/CHANGELOG.md) 
     2. Verify the binary versions
         ```
         $ terracli version --long
-        core: 0.2.0
-        git commit: 27cabafca9309cb0d176dc60f367adbdf5911e9a
+        core: 0.2.1
+        git commit: 773f8450478ebcc12902913aadce43977442e5be
         go.sum hash: 66dc7d804e4b546420aa507f5e7f861f0e6ed5de1ee3428276f3e5e0858f37f7
         build tags: netgo ledger
-        go version go1.12.5 darwin/amd64
+        go version go1.12.3 darwin/amd64
         ```
 
         ```
         $ terrad version --long
-        core: 0.2.0
-        git commit: 27cabafca9309cb0d176dc60f367adbdf5911e9a
+        core: 0.2.1
+        git commit: 773f8450478ebcc12902913aadce43977442e5be
         go.sum hash: 66dc7d804e4b546420aa507f5e7f861f0e6ed5de1ee3428276f3e5e0858f37f7
         build tags: netgo ledger
-        go version go1.12.5 darwin/amd64
+        go version go1.12.3 darwin/amd64
         ```
 
 2. Export existing state from `columbus-1`.
@@ -56,7 +56,7 @@ The [Changelog](https://github.com/terra-project/core/tree/master/CHANGELOG.md) 
 4. Verify the SHA256 of the final genesis JSON
    ```
    sha256sum genesis.json
-   8166ebb40a9f6cab96994d56aa8183e0686f9863d6dd58d00053073cf4a6bb88  genesis.json
+   65fb13b7136e641eb90ccd8fbe67810bf292a0c6b071b975cf73dcc72b3e21fe  genesis.json
    ```
 5. Reset state
    ```
