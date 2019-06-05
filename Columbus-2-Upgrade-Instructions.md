@@ -15,8 +15,8 @@ The [Changelog](https://github.com/terra-project/core/tree/master/CHANGELOG.md) 
 
 ## Upgrade Steps
 
-1. The version of the core, v0.2.0, which currently all full nodes in the network run, contains a zero height export bug related to distribution and vesting account. This bug has been fixed in a hotfix release v0.2.0 (TODO). (skip this step if you already have v0.2.0+)
-    1. Checkout and install the v0.2.0 release
+1. The version of the core, v0.2.1, which currently all full nodes in the network run, contains a zero height export bug related to distribution and vesting account. This bug has been fixed in a hotfix release v0.2.1 (TODO). (skip this step if you already have v0.2.1+)
+    1. Checkout and install the v0.2.1 release
         ```
         $ git checkout master; git pull; make
         ```
