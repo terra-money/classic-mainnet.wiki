@@ -23,20 +23,20 @@ The [Changelog](https://github.com/terra-project/core/tree/master/CHANGELOG.md) 
     2. Verify the binary versions
         ```
         $ terracli version --long
-        core: (TODO)
-        git commit: (TODO)
-        go.sum hash: (TODO)
+        core: 0.2.0-2-g27cabaf
+        git commit: 27cabafca9309cb0d176dc60f367adbdf5911e9a
+        go.sum hash: 66dc7d804e4b546420aa507f5e7f861f0e6ed5de1ee3428276f3e5e0858f37f7
         build tags: netgo ledger
-        go version go1.12.3 darwin/amd64
+        go version go1.12.4 linux/amd64
         ```
         
         ```
         $ terrad version --long
-        core: (TODO)
-        git commit: (TODO)
-        go.sum hash: (TODO)
+        core: 0.2.0-2-g27cabaf
+        git commit: 27cabafca9309cb0d176dc60f367adbdf5911e9a
+        go.sum hash: 66dc7d804e4b546420aa507f5e7f861f0e6ed5de1ee3428276f3e5e0858f37f7
         build tags: netgo ledger
-        go version go1.12.3 darwin/amd64
+        go version go1.12.4 linux/amd64
         ```
 2. Export existing state from `columbus-1`.
     1. Export genesis state to file
@@ -46,20 +46,19 @@ The [Changelog](https://github.com/terra-project/core/tree/master/CHANGELOG.md) 
     2. Verify the SHA256 of the (sorted) generated export file
         ```
         jq -S -c -M '' columbus-1-genesis-export.json | shasum -a 256
-        <TODO: shasum> -
+        0516b617d1c4238917553c50fbe33fcef1955cf8dff67b140a5fe135254a020e
         ```
 3. The exported genesis state generated in step (2) must now be modified to include the modified vesting schedules for the several accounts.
     ``` 
-    python3 contrib/export/columbus1-to-columbus2.py columbus-1-genesis-export.json contrib/export/i-4-vesting-type-accounts.csv --chain-id=columbus-2 --start-time=2019-05-25T06:00:00Z | jq -S -c -M '' > genesis.json
+    python3 contrib/export/columbus1-to-columbus2.py columbus-1-genesis-export.json contrib/export/i-4-vesting-type-accounts.csv --chain-id=columbus-2 --start-time=2019-06-06T06:00:00Z | jq -S -c -M '' > genesis.json
     ```
 4. Verify the SHA256 of the final genesis JSON
    ```
    sha256sum genesis.json
-    <TODO: shasum> genesis.json
+   8ef99e62d6c24c9f2bb3e67119f52f334786339b3fa50b64aebce575858b0fcc  genesis.json
    ```
 5. Reset state
    ```
    terrad unsafe-reset-all
    ```
 6. Restart the node!
-
