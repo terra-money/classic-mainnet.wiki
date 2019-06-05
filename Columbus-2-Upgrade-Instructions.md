@@ -18,26 +18,27 @@ The [Changelog](https://github.com/terra-project/core/tree/master/CHANGELOG.md) 
 1. The version of the core, v0.2.0, which currently all full nodes in the network run, contains a zero height export bug related to distribution and vesting account. This bug has been fixed in a hotfix release v0.2.0 (TODO). (skip this step if you already have v0.2.0+)
     1. Checkout and install the v0.2.0 release
         ```
-        $ git checkout v0.2.0; make
+        $ git checkout master; make
         ```
     2. Verify the binary versions
         ```
         $ terracli version --long
         core: 0.2.0
-        git commit: 694f18b60dbb9709b93dcb03968b8ad7b4760832
+        git commit: 27cabafca9309cb0d176dc60f367adbdf5911e9a
         go.sum hash: 66dc7d804e4b546420aa507f5e7f861f0e6ed5de1ee3428276f3e5e0858f37f7
         build tags: netgo ledger
-        go version go1.12.3 darwin/amd64
+        go version go1.12.5 darwin/amd64
         ```
-        
+
         ```
         $ terrad version --long
         core: 0.2.0
-        git commit: 694f18b60dbb9709b93dcb03968b8ad7b4760832
+        git commit: 27cabafca9309cb0d176dc60f367adbdf5911e9a
         go.sum hash: 66dc7d804e4b546420aa507f5e7f861f0e6ed5de1ee3428276f3e5e0858f37f7
         build tags: netgo ledger
-        go version go1.12.3 darwin/amd64
+        go version go1.12.5 darwin/amd64
         ```
+
 2. Export existing state from `columbus-1`.
     1. Export genesis state to file
         ```
