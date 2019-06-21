@@ -8,10 +8,13 @@ https://github.com/terra-project/core/issues/180
 ```$ git fetch --all
 $ git checkout v0.2.2
 $ git pull origin v0.2.2
-$ make```
+$ make
+```
 
 2. Restart terrad
-```$ pkill {terrad process}
-$ terrad start```
+```
+$ pkill {terrad process}
+$ terrad start
+```
 
 And that's it! 
