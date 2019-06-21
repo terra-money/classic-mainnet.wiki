@@ -11,6 +11,16 @@ $ git pull origin v0.2.2
 $ make
 ```
 
+Expected `terrad` version output 
+```
+terrad version --long
+core: 0.2.2
+git commit: 4893ffa8f7be1645c550dab3c64ac634d0855e95
+go.sum hash: 
+build tags: netgo ledger
+go version go1.12.1 darwin/amd64
+```
+
 2. Restart terrad
 ```
 $ pkill {terrad process}
