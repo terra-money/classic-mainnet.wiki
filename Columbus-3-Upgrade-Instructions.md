@@ -68,7 +68,7 @@ In the event that the upgrade does not succeed, validators and operators must do
     
     > *NOTE*: Go 1.13+ is required!
 ```    
-    $ git clone https://github.com/terra-project/core .git; git checkout v0.3.0; make install
+    $ git clone https://github.com/terra-project/core; cd core; git checkout v0.3.0; make install
 ``` 
 5. Verify you are currently running the correct version (v0.3.0) of the Core:
 ```
