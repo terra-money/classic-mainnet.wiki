@@ -77,7 +77,7 @@ In the event that the upgrade does not succeed, validators and operators must do
     server_name: terrad
     client_name: terracli
     version: 0.3.0
-    commit: [PLACEHOLDER]
+    commit: f09ab198877dc82998b04225291b022cb19f336a
     build_tags: netgo,ledger
     go: go version go1.13.4 darwin/amd64
 ```
