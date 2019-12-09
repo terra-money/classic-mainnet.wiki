@@ -92,7 +92,7 @@ In the event that the upgrade does not succeed, validators and operators must do
 ``` 
 8. Reset state:
     
-    > *NOTE*: Be sure you have a complete backed up state of your node before proceeding with this step. See https://terra-money.quip.com/mZLIAI6AIiZg/Columbus-3-Upgrade-Instructions#XcFACAV0rbA for details on how to proceed.
+    > *NOTE*: Be sure you have a complete backed up state of your node before proceeding with this step. See [Recovery](#Recovery) for details on how to proceed.
 ```
     $ terrad unsafe-reset-all
 ``` 
