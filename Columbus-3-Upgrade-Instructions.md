@@ -6,7 +6,7 @@ The following document describes the necessary steps involved that full-node ope
 
 Many changes have occurred to the [Cosmos SDK](https://github.com/cosmos/cosmos-sdk) and the [Core](https://github.com/terra-project/core) application since the latest major upgrade (`columbus-2`). These changes notably consist of many new features, protocol changes, and application structural changes that favor developer ergonomics and application development.
 
-**[Core](https://github.com/terra-project/core) application v0.3.0 is what full node operators will upgrade to and run in this next major upgrade.**
+**[Core](https://github.com/terra-project/core) application v0.3.1 is what full node operators will upgrade to and run in this next major upgrade.**
 
 ## Major Updates
 
@@ -64,20 +64,20 @@ In the event that the upgrade does not succeed, validators and operators must do
     $ jq -S -c -M ‘’ columbus-2-genesis-export.json | shasum -a 256
     [PLACEHOLDER] columbus-2-genesis-export.json
 ``` 
-4. At this point you now have a valid exported genesis state! All further steps now require v0.3.0 of [Core](https://github.com/terra-project/core).
+4. At this point you now have a valid exported genesis state! All further steps now require v0.3.1 of [Core](https://github.com/terra-project/core).
     
     > *NOTE*: Go 1.13+ is required!
 ```    
-    $ git clone https://github.com/terra-project/core; cd core; git checkout v0.3.0; make install
+    $ git clone https://github.com/terra-project/core; cd core; git checkout v0.3.1; make install
 ``` 
-5. Verify you are currently running the correct version (v0.3.0) of the Core:
+5. Verify you are currently running the correct version (v0.3.1) of the Core:
 ```
     $ terrad version --long
     name: terra
     server_name: terrad
     client_name: terracli
-    version: 0.3.0
-    commit: f09ab198877dc82998b04225291b022cb19f336a
+    version: 0.3.1
+    commit: 4fc37aa2220191317d67f6a9effc18239abd9269
     build_tags: netgo,ledger
     go: go version go1.13.4 darwin/amd64
 ```
