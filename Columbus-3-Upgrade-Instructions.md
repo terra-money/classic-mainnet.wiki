@@ -39,7 +39,7 @@ In the event that the upgrade does not succeed, validators and operators must do
 
 ## Upgrade Procedure
 
-> Note: It is assumed you are currently operation a full-node running v0.2.6 of the Terra application.
+**Note**: It is assumed you are currently operation a full-node running v0.2.6 of the Terra application.
 
 1. Verify you are currently running the correct version (v0.2.6) of the Core:
    ```
@@ -52,7 +52,7 @@ In the event that the upgrade does not succeed, validators and operators must do
    ```
 2. Export existing state from columbus-2:
     
-   *NOTE*: It is recommended for validators and operators to take a full data snapshot at the export height before proceeding in case the upgrade does not go as planned or if not enough voting power comes online in a sufficient and agreed upon amount of time. In such a case, the chain will fallback to continue operating columbus-2. See [Recovery](#Recovery) for details on how to proceed.
+   **NOTE**: It is recommended for validators and operators to take a full data snapshot at the export height before proceeding in case the upgrade does not go as planned or if not enough voting power comes online in a sufficient and agreed upon amount of time. In such a case, the chain will fallback to continue operating columbus-2. See [Recovery](#Recovery) for details on how to proceed.
     
    Before exporting state via the following command, the terrad binary must be stopped!
    ```
@@ -66,7 +66,7 @@ In the event that the upgrade does not succeed, validators and operators must do
    ``` 
 4. At this point you now have a valid exported genesis state! All further steps now require v0.3.1 of [Core](https://github.com/terra-project/core).
     
-   > *NOTE*: Go 1.13+ is required!
+   **NOTE**: Go 1.13+ is required!
    ```    
    $ git clone https://github.com/terra-project/core; cd core; git checkout v0.3.1; make install
    ``` 
@@ -99,7 +99,7 @@ In the event that the upgrade does not succeed, validators and operators must do
    ``` 
 8. Reset state:
     
-   > *NOTE*: Be sure you have a complete backed up state of your node before proceeding with this step. See [Recovery](#Recovery) for details on how to proceed.
+   **NOTE**: Be sure you have a complete backed up state of your node before proceeding with this step. See [Recovery](#Recovery) for details on how to proceed.
    ```
    $ terrad unsafe-reset-all
    ``` 
