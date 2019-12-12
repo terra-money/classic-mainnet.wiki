@@ -89,7 +89,7 @@ In the event that the upgrade does not succeed, validators and operators must do
 
    An example shell command(tested on OS X Mojave) to compute this value is:
    ```
-   curl https://rpc.terra.dev/block\?height\=2502000 | jq -r '.result["block_meta"]["header"]["time"]'|xargs -0 date -v +60M  -j  -f "%Y-%m-%dT%H:%M:%S" +"%Y-%m-%dT%H:%M:%SZ"
+   curl https://rpc.terra.dev/block\?height\=2530000 | jq -r '.result["block_meta"]["header"]["time"]'|xargs -0 date -v +60M  -j  -f "%Y-%m-%dT%H:%M:%S" +"%Y-%m-%dT%H:%M:%SZ"
    ```
 
 7. Verify the SHA256 of the final genesis JSON:
