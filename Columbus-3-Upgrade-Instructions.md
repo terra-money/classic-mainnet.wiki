@@ -15,13 +15,13 @@ Many changes have occurred to the [Cosmos SDK](https://github.com/cosmos/cosmos-
 * Tagging/Events: The entire system of what we used to call tags has been replaced by a more robust and flexible system called events. Any client that depended on querying or subscribing to tags should take note on the new format as old queries will not work and must be updated. More in depth docs on the events system can be found [here](https://github.com/tendermint/tendermint/blob/master/rpc/core/events.go). In addition, each module documents its own events in the specs (e.g. [slashing](https://github.com/cosmos/cosmos-sdk/blob/v0.37.4/docs/spec/slashing/06_events.md)).
 * Height Queries: Both the CLI and REST clients now (re-)enable height queries via the --height and ?height arguments respectively. An important note to keep in mind are that height queries against pruning nodes will return errors when a pruned height is queried against. When no height is provided, the latest height will be used by default keeping current behavior intact. In addition, many REST responses now wrap the query results in a new structure {"height": ..., "result": ...}. That is, the height is now returned to the client for which the resource was queried at.
 * Codec: 
-    * auth/Account            => core/Account
-    * auth/StdTx                 => core/StdTx
-    * pay/MsgSend            => bank/MsgSend
-    * pay/MsgMultiSend   => bank/MsgMultiSend
-    * oracle/MsgPricePrevote => oracle/MsgExchangeRatePrevote
-    * oracle/MsgPriceVote => oracle/MsgExchangeRateVote
-    * oracle/MsgDelegateFeederPermission => oracleMsgDelegateFeedConsent
+   * auth/Account            => core/Account
+   * auth/StdTx                 => core/StdTx
+   * pay/MsgSend            => bank/MsgSend
+   * pay/MsgMultiSend   => bank/MsgMultiSend
+   * oracle/MsgPricePrevote => oracle/MsgExchangeRatePrevote
+   * oracle/MsgPriceVote => oracle/MsgExchangeRateVote
+   * oracle/MsgDelegateFeederPermission => oracleMsgDelegateFeedConsent
 
 > For the details of changes, please refer [Interface Changes](https://drive.google.com/file/d/1ZgAlsxZK-KyvSJjEzNVv8lDUIW-xSlyD/view) document.
 
@@ -42,69 +42,76 @@ In the event that the upgrade does not succeed, validators and operators must do
 > Note: It is assumed you are currently operation a full-node running v0.2.6 of the Terra application.
 
 1. Verify you are currently running the correct version (v0.2.6) of the Core:
-```
-    $ terrad version —long
-    core: 0.2.6
-    git commit: 9214deaaa9f82a179e13bf81994dff2ddd9b9522
-    go.sum hash: 43b21e3de280399a58478b1397bf52771f79bb74f2f7c8905097ab886705574f
-    build tags: netgo ledger
-    go version go1.13.4 darwin/amd64
-```
+   ```
+   $ terrad version —long
+   core: 0.2.6
+   git commit: 9214deaaa9f82a179e13bf81994dff2ddd9b9522
+   go.sum hash: 43b21e3de280399a58478b1397bf52771f79bb74f2f7c8905097ab886705574f
+   build tags: netgo ledger
+   go version go1.13.4 darwin/amd64
+   ```
 2. Export existing state from columbus-2:
     
-    *NOTE*: It is recommended for validators and operators to take a full data snapshot at the export height before proceeding in case the upgrade does not go as planned or if not enough voting power comes online in a sufficient and agreed upon amount of time. In such a case, the chain will fallback to continue operating columbus-2. See [Recovery](#Recovery) for details on how to proceed.
+   *NOTE*: It is recommended for validators and operators to take a full data snapshot at the export height before proceeding in case the upgrade does not go as planned or if not enough voting power comes online in a sufficient and agreed upon amount of time. In such a case, the chain will fallback to continue operating columbus-2. See [Recovery](#Recovery) for details on how to proceed.
     
-    Before exporting state via the following command, the terrad binary must be stopped!
-```
-    $ terrad export —for-zero-height —height=2530000 > columbus-2-genesis-export.json
-``` 
+   Before exporting state via the following command, the terrad binary must be stopped!
+   ```
+   $ terrad export —for-zero-height —height=2530000 > columbus-2-genesis-export.json
+   ``` 
     
 3. Verify the SHA256 of the (sorted) exported genesis file:
-```
-    $ jq -S -c -M ‘’ columbus-2-genesis-export.json | shasum -a 256
-    [PLACEHOLDER] columbus-2-genesis-export.json
-``` 
+   ```
+   $ jq -S -c -M ‘’ columbus-2-genesis-export.json | shasum -a 256
+   [PLACEHOLDER] columbus-2-genesis-export.json
+   ``` 
 4. At this point you now have a valid exported genesis state! All further steps now require v0.3.1 of [Core](https://github.com/terra-project/core).
     
-    > *NOTE*: Go 1.13+ is required!
-```    
-    $ git clone https://github.com/terra-project/core; cd core; git checkout v0.3.1; make install
-``` 
+   > *NOTE*: Go 1.13+ is required!
+   ```    
+   $ git clone https://github.com/terra-project/core; cd core; git checkout v0.3.1; make install
+   ``` 
 5. Verify you are currently running the correct version (v0.3.1) of the Core:
-```
-    $ terrad version --long
-    name: terra
-    server_name: terrad
-    client_name: terracli
-    version: 0.3.1
-    commit: 4fc37aa2220191317d67f6a9effc18239abd9269
-    build_tags: netgo,ledger
-    go: go version go1.13.4 darwin/amd64
-```
+   ```
+   $ terrad version --long
+   name: terra
+   server_name: terrad
+   client_name: terracli
+   version: 0.3.1
+   commit: 4fc37aa2220191317d67f6a9effc18239abd9269
+   build_tags: netgo,ledger
+   go: go version go1.13.4 darwin/amd64
+   ```
 6. Migrate exported state from columbus-2 to the new columbus-3 version:
-```
-    $ python3 ./contrib/updates/columbus-2-to-columbus-3.py ./columbus-2-genesis-export.json —chain-id=columbus-3 —genesis-time=[PLACEHOLDER]  > genesis.json
-``` 
+   ```
+   $ python3 ./contrib/updates/columbus-2-to-columbus-3.py ./columbus-2-genesis-export.json —chain-id=columbus-3 —genesis-time=[PLACEHOLDER]  > genesis.json
+   ``` 
+   Genesis time should be computed relative to the blocktime of `2,530,000`. The genesis time shall be the blocktime of `2,530,000` + `60` minutes with the subseconds truncated. 
+
+   An example shell command(tested on OS X Mojave) to compute this value is:
+   ```
+   curl https://rpc.terra.dev/block\?height\=2502000 | jq -r '.result["block_meta"]["header"]["time"]'|xargs -0 date -v +60M  -j  -f "%Y-%m-%dT%H:%M:%S" +"%Y-%m-%dT%H:%M:%SZ"
+   ```
+
 7. Verify the SHA256 of the final genesis JSON:
-```
-    $ jq -S -c -M ‘’ genesis.json | shasum -a 256
-    [PLACEHOLDER] genesis.json
-``` 
+   ```
+   $ jq -S -c -M ‘’ genesis.json | shasum -a 256
+   [PLACEHOLDER] genesis.json
+   ``` 
 8. Reset state:
     
-    > *NOTE*: Be sure you have a complete backed up state of your node before proceeding with this step. See [Recovery](#Recovery) for details on how to proceed.
-```
-    $ terrad unsafe-reset-all
-``` 
+   > *NOTE*: Be sure you have a complete backed up state of your node before proceeding with this step. See [Recovery](#Recovery) for details on how to proceed.
+   ```
+   $ terrad unsafe-reset-all
+   ``` 
 9. Move the new genesis.json to your .terrad/config/ directory
 10. Replace the db_backend on .terrad/config/config.toml to:
-```
-    db_backend = “goleveldb”
-``` 
+   ```
+   db_backend = “goleveldb”
+   ``` 
 11. Note if you have any application configuration in terrad.toml, that file has now been renamed to app.toml
-```
-    $ mv .terrad/config/terrad.toml .terrad/config/app.toml
-``` 
+   ```
+   $ mv .terrad/config/terrad.toml .terrad/config/app.toml
+   ``` 
 
 ## Notes for Service Providers
 
