@@ -35,19 +35,19 @@ The riskiest thing a validator can do is discover that they made a mistake and r
 
 Prior to exporting columbus-2 state, validators are encouraged to take a full data snapshot at the export height before proceeding. Snapshotting depends heavily on infrastructure, but generally this can be done by backing up the `.terracli` and `.terrad` directories.
 
-In the event that the upgrade does not succeed, validators and operators must downgrade back to v0.2.6 of the Terra application and restore to their latest snapshot before restarting their nodes.
+In the event that the upgrade does not succeed, validators and operators must downgrade back to v0.2.7 of the Terra application and restore to their latest snapshot before restarting their nodes.
 
 ## Upgrade Procedure
 
-**Note**: It is assumed you are currently operation a full-node running v0.2.6 of the Terra application.
+**Note**: It is assumed you are currently operation a full-node running v0.2.7 of the Terra application.
 
-1. Verify you are currently running the correct version (v0.2.6) of the Core:
+1. Verify you are currently running the correct version (v0.2.7) of the Core:
    ```
    $ terrad version —long
-   core: 0.2.6
-   git commit: 9214deaaa9f82a179e13bf81994dff2ddd9b9522
+   core: 0.2.7
+   git commit: 881558ee16ca95f1adad2129d0cf535fc8dc41c9
    go.sum hash: 43b21e3de280399a58478b1397bf52771f79bb74f2f7c8905097ab886705574f
-   build tags: netgo ledger
+   build tags: netgo ledger netgo
    go version go1.13.4 darwin/amd64
    ```
 2. Export existing state from columbus-2:
