@@ -61,8 +61,8 @@ In the event that the upgrade does not succeed, validators and operators must do
     
 3. Verify the SHA256 of the (sorted) exported genesis file:
    ```
-   $ jq -S -c -M ‘’ columbus-2-genesis-export.json | shasum -a 256
-   [PLACEHOLDER] columbus-2-genesis-export.json
+   $ jq -S -c -M "" columbus-2-genesis-export.json | shasum -a 256
+   7943d6d3cab0b3d2dcfe19f7b755faae921493ccaf2958e894f5a1c7d8f36113 columbus-2-genesis-export.json
    ``` 
 4. At this point you now have a valid exported genesis state! All further steps now require v0.3.1 of [Core](https://github.com/terra-project/core).
     
