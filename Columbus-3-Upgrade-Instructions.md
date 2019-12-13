@@ -43,7 +43,7 @@ In the event that the upgrade does not succeed, validators and operators must do
 
 1. Verify you are currently running the correct version (v0.2.7) of the Core:
    ```
-   $ terrad version —long
+   $ terrad version --long
    core: 0.2.7
    git commit: 881558ee16ca95f1adad2129d0cf535fc8dc41c9
    go.sum hash: 43b21e3de280399a58478b1397bf52771f79bb74f2f7c8905097ab886705574f
@@ -56,7 +56,7 @@ In the event that the upgrade does not succeed, validators and operators must do
     
    Before exporting state via the following command, the terrad binary must be stopped!
    ```
-   $ terrad export —for-zero-height —height=2530000 > columbus-2-genesis-export.json
+   $ terrad export --for-zero-height --height=2530000 > columbus-2-genesis-export.json
    ``` 
     
 3. Verify the SHA256 of the (sorted) exported genesis file:
@@ -85,7 +85,7 @@ In the event that the upgrade does not succeed, validators and operators must do
 
    **Note**: The script requires python-dateutil package, so before running this please install the package with `$ pip3 install python-dateutil`.
    ```
-   $ python3 ./contrib/updates/columbus-2-to-columbus-3.py ./columbus-2-genesis-export.json —chain-id=columbus-3 —genesis-time=[PLACEHOLDER]  > genesis.json
+   $ python3 ./contrib/updates/columbus-2-to-columbus-3.py ./columbus-2-genesis-export.json --chain-id=columbus-3 --genesis-time=[PLACEHOLDER]  > genesis.json
    ``` 
    Genesis time should be computed relative to the blocktime of `2,530,000`. The genesis time shall be the blocktime of `2,530,000` + `60` minutes with the subseconds truncated. 
 
