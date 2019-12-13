@@ -96,8 +96,8 @@ In the event that the upgrade does not succeed, validators and operators must do
 
 7. Verify the SHA256 of the final genesis JSON:
    ```
-   $ jq -S -c -M ‘’ genesis.json | shasum -a 256
-   [PLACEHOLDER] genesis.json
+   $ jq -S -c -M "" genesis.json | shasum -a 256
+   276011ba9cfb9b3d27420e47b9c6db6204579b5f79cb3a6103383e65da0b93eb genesis.json
    ``` 
 8. Reset state:
     
