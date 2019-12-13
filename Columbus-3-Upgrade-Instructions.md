@@ -82,6 +82,8 @@ In the event that the upgrade does not succeed, validators and operators must do
    go: go version go1.13.4 darwin/amd64
    ```
 6. Migrate exported state from columbus-2 to the new columbus-3 version:
+
+   **Note**: The script requires python-dateutil package, so before running this please install the package with `$ pip3 install python-dateutil`.
    ```
    $ python3 ./contrib/updates/columbus-2-to-columbus-3.py ./columbus-2-genesis-export.json —chain-id=columbus-3 —genesis-time=[PLACEHOLDER]  > genesis.json
    ``` 
