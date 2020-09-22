@@ -153,4 +153,5 @@ In the event that the upgrade does not succeed, validators and operators must do
 
 1. The `block_meta` field in `/blocks/{block_height}` has been removed, because almost all data can be found in `block_header`
 2. The `whitelist` of `/oracle/parameters` response has been changed from `[]string` to `[]{ name: string; tobin_tax: string; }`.
+3. The CosmosSDK is now using keyring based keystore, so a `terracli` user need to migrate keys to keying please refer [changelog](https://github.com/terra-project/core/blob/v0.4.0/CHANGELOG.md)
 4. We expect that developers with iOS or Android based apps may have to notify their users of downtime and ship an upgrade for columbus-4 compatibility unless they have some kind of switch they can throw for the new tx formats. Server side applications should experience briefer service interruptions and be able to just spin up new nodes and migrate to the new apis
