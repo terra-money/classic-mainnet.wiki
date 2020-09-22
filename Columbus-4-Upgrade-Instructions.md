@@ -3,7 +3,7 @@
 The following document describes the necessary steps involved that full-node operators must take in order to upgrade from columbus-3 to columbus-4. The Terra team will post an official updated genesis file, but it is recommended that validators execute the following instructions in order to verify the resulting genesis file.
 
 ## Export Height
-The target export height is `3,820,000` and expected halt time is 
+The export height is `3,820,000` and estimated halt time is
 ```
 Sun Oct 04 2020 01:00:00 GMT+0900 (KST)
 Sun Oct 03 2020 16:00:00 GMT+0000 (UTC)
