@@ -2,6 +2,15 @@
 
 The following document describes the necessary steps involved that full-node operators must take in order to upgrade from columbus-3 to columbus-4. The Terra team will post an official updated genesis file, but it is recommended that validators execute the following instructions in order to verify the resulting genesis file.
 
+## Export Height
+The target export height is `3,820,000` and expected halt time is 
+```
+Sun Oct 04 2020 01:00:00 GMT+0900 (KST)
+Sun Oct 03 2020 16:00:00 GMT+0000 (UTC)
+Sun Oct 03 2020 09:00:00 GMT-1600 (PST)
+```
+when average block time is 6.65s.
+
 ## Preliminary
 
 Many changes have occurred to the [Cosmos SDK LaunchPad](https://github.com/cosmos/cosmos-sdk/releases/tag/v0.39.0) and the [Core](https://github.com/terra-project/core) application since the latest major upgrade (`columbus-3`). These changes notably consist of many new features, protocol changes, and application structural changes that favor developer ergonomics and application development.
@@ -30,6 +39,8 @@ In the event that the upgrade does not succeed, validators and operators must do
 ## Upgrade Procedure
 
 **Note**: It is assumed you are currently operation a full-node running v0.3.7 of the Terra application.
+
+**If you are not a validator, please wait util the genesis is uploaded on [this](https://github.com/terra-project/mainnet) repo and follow the steps from 8**
 
 1. Verify you are currently running the correct version (v0.3.7) of the Core:
    ```
