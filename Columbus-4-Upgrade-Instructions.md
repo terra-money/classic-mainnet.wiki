@@ -32,7 +32,7 @@ The riskiest thing a validator can do is discover that they made a mistake and r
 
 ## Recovery
 
-Prior to exporting columbus-2 state, validators are encouraged to take a full data snapshot at the export height before proceeding. Snapshotting depends heavily on infrastructure, but generally this can be done by backing up the `.terracli` and `.terrad` directories.
+Prior to exporting columbus-3 state, validators are encouraged to take a full data snapshot at the export height before proceeding. Snapshotting depends heavily on infrastructure, but generally this can be done by backing up the `.terracli` and `.terrad` directories.
 
 In the event that the upgrade does not succeed, validators and operators must downgrade back to v0.3.7 of the Terra application and restore to their latest snapshot before restarting their nodes.
 
