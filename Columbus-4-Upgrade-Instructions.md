@@ -73,14 +73,14 @@ In the event that the upgrade does not succeed, validators and operators must do
    ```    
    $ git clone https://github.com/terra-project/core; cd core; git checkout v0.4.0; make install
    ``` 
-5. Verify you are currently running the correct version (v0.3.1) of the Core:
+5. Verify you are currently running the correct version (v0.4.0) of the Core:
    ```
    $ terrad version --long
    name: terra
    server_name: terrad
    client_name: terracli
    version: 0.4.0
-   commit: [TODO]
+   commit: 0ccb97e4427007f940b611fb0b5fb67d6a7d69f5
    build_tags: netgo,ledger
    go: go version go1.14.7 darwin/amd64
    ```
