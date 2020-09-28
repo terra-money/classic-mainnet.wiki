@@ -108,46 +108,125 @@ In the event that the upgrade does not succeed, validators and operators must do
    $ terrad unsafe-reset-all
    ``` 
 9. Move the new genesis.json to your .terrad/config/ directory
-10. Update the .terrad/config/app.toml and set config properly:
-   ```
-   # This is a TOML config file.
-   # For more information, see https://github.com/toml-lang/toml
+10. Update the .terrad/config/*.toml:
 
-   ##### main base config options #####
+   * Update config.toml
+   
+      [SKIPPABLE] DB Backend (rocksdb is added)
 
-   # The minimum gas prices a validator is willing to accept for processing a
-   # transaction. A transaction's fees must meet the minimum of any denomination
-   # specified in this config (e.g. 0.25token1;0.0001token2).
-   minimum-gas-prices = "0.00506uluna,0.0015uusd,0.00102usdr,1.7805ukrw,4.31626umnt"
+      ```
+      # Database backend: goleveldb | cleveldb | boltdb | rocksdb
+      # * goleveldb (github.com/syndtr/goleveldb - most popular implementation)
+      #   - pure go
+      #   - stable
+      # * cleveldb (uses levigo wrapper)
+      #   - fast
+      #   - requires gcc
+      #   - use cleveldb build tag (go build -tags cleveldb)
+      # * boltdb (uses etcd's fork of bolt - github.com/etcd-io/bbolt)
+      #   - EXPERIMENTAL
+      #   - may be faster is some use-cases (random reads - indexer)
+      #   - use boltdb build tag (go build -tags boltdb)
+      # * rocksdb (uses github.com/tecbot/gorocksdb)
+      #   - EXPERIMENTAL
+      #   - requires gcc
+      #   - use rocksdb build tag (go build -tags rocksdb)
+      db_backend = "goleveldb"
+      ```
 
-   # default: the last 100 states are kept in addition to every 500th state; pruning at 10 block intervals
-   # nothing: all historic states will be saved, nothing will be deleted (i.e. archiving node)
-   # everything: all saved states will be deleted, storing only the current state; pruning at 10 block intervals
-   # custom: allow pruning options to be manually specified through 'pruning-keep-recent', 'pruning-keep-every', and 'pruning-interval'
-   pruning = "default"
+      [MUST] New Configs
+      ```
+      # List of node IDs, to which a connection will be (re)established ignoring any existing limits
+      unconditional_peer_ids = ""
+
+      # Maximum pause when redialing a persistent peer (if zero, exponential backoff is used)
+      persistent_peers_max_dial_period = "0s"
+      ```
+
+      [SKIPPABLE] Fastsync Version (v2 is added)
+      ```
+      # Fast Sync version to use:
+      #   1) "v0" (default) - the legacy fast sync implementation
+      #   2) "v1" - refactor of v0 version for better testability
+      #   3) "v2" - refactor of v1 version for better usability
+      version = "v0"
+      ```
+
+      [MUST] Tx Index (`tags` => `keys`)
+      ```
+      ##### transactions indexer configuration options #####
+      [tx_index]
+
+      # What indexer to use for transactions
+      #
+      # Options:
+      #   1) "null"
+      #   2) "kv" (default) - the simplest possible indexer, backed by key-value storage (defaults to levelDB; see DBBackend).
+      indexer = "kv"
+
+      # Comma-separated list of compositeKeys to index (by default the only key is "tx.hash")
+      # Remember that Event has the following structure: type.key
+      # type: [
+      #  key: value,
+      #  ...
+      # ]
+      #
+      # You can also index transactions by height by adding "tx.height" key here.
+      #
+      # It's recommended to index only a subset of keys due to possible memory
+      # bloat. This is, of course, depends on the indexer's DB and the volume of
+      # transactions.
+      index_keys = ""
+
+      # When set to true, tells indexer to index all compositeKeys (predefined keys:
+      # "tx.hash", "tx.height" and all keys from DeliverTx responses).
+      #
+      # Note this may be not desirable (see the comment above). IndexKeys has a
+      # precedence over IndexAllKeys (i.e. when given both, IndexKeys will be
+      # indexed).
+      index_all_keys = true
+      ```
+
+   10-2. Replace app.toml
+      ```
+      # This is a TOML config file.
+      # For more information, see https://github.com/toml-lang/toml
+
+      ##### main base config options #####
+
+      # The minimum gas prices a validator is willing to accept for processing a
+      # transaction. A transaction's fees must meet the minimum of any denomination
+      # specified in this config (e.g. 0.25token1;0.0001token2).
+      minimum-gas-prices = "0.00506uluna,0.0015uusd,0.00102usdr,1.7805ukrw,4.31626umnt"
+
+      # default: the last 100 states are kept in addition to every 500th state; pruning at 10 block intervals
+      # nothing: all historic states will be saved, nothing will be deleted (i.e. archiving node)
+      # everything: all saved states will be deleted, storing only the current state; pruning at 10 block intervals
+      # custom: allow pruning options to be manually specified through 'pruning-keep-recent', 'pruning-keep-every', and 'pruning-interval'
+      pruning = "default"
    
 
-   # These are applied if and only if the pruning strategy is custom.
-   pruning-keep-recent = "0"
-   pruning-keep-every = "0"
-   pruning-interval = "0"
+      # These are applied if and only if the pruning strategy is custom.
+      pruning-keep-recent = "0"
+      pruning-keep-every = "0"
+      pruning-interval = "0"
 
-   # HaltHeight contains a non-zero block height at which a node will gracefully
-   # halt and shutdown that can be used to assist upgrades and testing.
-   #
-   # Note: Commitment of state will be attempted on the corresponding block.
-   halt-height = 0
+      # HaltHeight contains a non-zero block height at which a node will gracefully
+      # halt and shutdown that can be used to assist upgrades and testing.
+      #
+      # Note: Commitment of state will be attempted on the corresponding block.
+      halt-height = 0
 
-   # HaltTime contains a non-zero minimum block time (in Unix seconds) at which
-   # a node will gracefully halt and shutdown that can be used to assist upgrades
-   # and testing.
-   #
-   # Note: Commitment of state will be attempted on the corresponding block.
-   halt-time = 0
+      # HaltTime contains a non-zero minimum block time (in Unix seconds) at which
+      # a node will gracefully halt and shutdown that can be used to assist upgrades
+      # and testing.
+      #
+      # Note: Commitment of state will be attempted on the corresponding block.
+      halt-time = 0
 
-   # InterBlockCache enables inter-block caching.
-   inter-block-cache = true
-   ``` 
+      # InterBlockCache enables inter-block caching.
+      inter-block-cache = true
+      ``` 
 
 ## Notes for Service Providers
 
