@@ -145,6 +145,9 @@ In the event that the upgrade does not succeed, validators and operators must do
 
       [SKIPPABLE] Fastsync Version (v2 is added)
       ```
+      ##### fast sync configuration options #####
+      [fastsync]
+
       # Fast Sync version to use:
       #   1) "v0" (default) - the legacy fast sync implementation
       #   2) "v1" - refactor of v0 version for better testability
@@ -227,6 +230,25 @@ In the event that the upgrade does not succeed, validators and operators must do
       # InterBlockCache enables inter-block caching.
       inter-block-cache = true
       ``` 
+   * Create wasm.toml
+
+      ```
+      # This is a TOML config file.
+      # For more information, see https://github.com/toml-lang/toml
+
+      ##### main base config options #####
+
+      # The maximum gas amount can be spent for contract query.
+      # The contract query will invoke contract execution vm,
+      # so we need to restrict the max usage to prevent DoS attack
+      contract-query-gas-limit = "3000000"
+
+      # Storing instances in the LRU will have no effect on the results
+      # (still deterministic), but should lower execution time at
+      # the cost of increased memory usage. We cannot pick universal
+      # parameters for this, so we should allow node operators to set it.
+      lru-size = "0"
+      ```
 
 ## Notes for Service Providers
 
