@@ -187,7 +187,7 @@ In the event that the upgrade does not succeed, validators and operators must do
       index_all_keys = true
       ```
 
-   10-2. Replace app.toml
+   * Replace app.toml
       ```
       # This is a TOML config file.
       # For more information, see https://github.com/toml-lang/toml
