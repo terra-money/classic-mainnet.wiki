@@ -134,8 +134,11 @@ In the event that the upgrade does not succeed, validators and operators must do
       db_backend = "goleveldb"
       ```
 
-      [MUST] New Configs
+      [MUST] New Configs in p2p section. Add these two config is under `[p2p]` section
       ```
+      ##### peer to peer configuration options #####
+      [p2p]
+
       # List of node IDs, to which a connection will be (re)established ignoring any existing limits
       unconditional_peer_ids = ""
 
