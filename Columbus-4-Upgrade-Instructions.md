@@ -134,7 +134,7 @@ In the event that the upgrade does not succeed, validators and operators must do
       db_backend = "goleveldb"
       ```
 
-      [MUST] New Configs in p2p section. Add these two config is under `[p2p]` section
+      [MUST] New Configs in p2p section. Add these two configs are under `[p2p]` section
       ```
       ##### peer to peer configuration options #####
       [p2p]
