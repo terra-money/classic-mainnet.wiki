@@ -6,8 +6,8 @@ The following document describes the necessary steps involved that full-node ope
 The export height is `3,820,000` and estimated halt time is
 ```
 Sun Oct 04 2020 01:00:00 GMT+0900 (KST)
-Sun Oct 03 2020 16:00:00 GMT+0000 (UTC)
-Sun Oct 03 2020 09:00:00 GMT-0800 (PST)
+Sat Oct 03 2020 16:00:00 GMT+0000 (UTC)
+Sat Oct 03 2020 09:00:00 GMT-0800 (PST)
 ```
 when average block time is 6.65s.
 
