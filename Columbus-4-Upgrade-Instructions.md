@@ -108,7 +108,7 @@ In the event that the upgrade does not succeed, validators and operators must do
    ``` 
 8. Reset state:
     
-   **NOTE**: Be sure you have a complete backed up state of your node before proceeding with this step. See [Recovery](#Recovery) for details on how to proceed.
+   **NOTE**: Be sure you have a complete backed up state of your node before proceeding with this step. See [Recovery](#Recovery) for details on how to proceed. For validators, you need to keep in mind to restore `priv_validator_key.json` and `node_key.json` after reset.
    ```
    $ terrad unsafe-reset-all
    ``` 
