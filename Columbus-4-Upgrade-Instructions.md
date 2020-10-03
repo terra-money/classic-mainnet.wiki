@@ -3,9 +3,9 @@
 The following document describes the necessary steps involved that full-node operators must take in order to upgrade from columbus-3 to columbus-4. The Terra team will post an official updated genesis file, but it is recommended that validators execute the following instructions in order to verify the resulting genesis file.
 
 ## Hardware Recommendation
-CPU: Compute Optimized 4x cores
-Ram: 16GB
-Storage: 1TB
+* CPU: Compute Optimized 4x cores
+* Ram: 16GB
+* Storage: 1TB
 
 ## Export Height
 The export height is `3,820,000` and estimated halt time is
