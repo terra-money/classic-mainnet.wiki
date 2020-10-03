@@ -59,7 +59,7 @@ In the event that the upgrade does not succeed, validators and operators must do
     
    Before exporting state via the following command, the terrad binary must be stopped!
    ```
-   $ terrad export --for-zero-height --height= 3820000 > columbus-3-genesis-export.json
+   $ terrad export --for-zero-height --height=3820000 > columbus-3-genesis-export.json
    ``` 
     
 3. Verify the SHA256 of the (sorted) exported genesis file:
