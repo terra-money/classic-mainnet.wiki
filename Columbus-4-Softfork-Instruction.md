@@ -1,17 +1,17 @@
-# Columbus-4 Softfork Instruction
+## Instructions
 
-## Fetch upgrade
+### Fetch upgrade
 ```
 $ git fetch --all --tags
 $ git checkout v0.4.1
 ```
 
-## Install new binary
+### Install new binary
 ```
 $ make install
 ```
 
-## Restart terrad node
+### Restart terrad node
 ```
 # If you just run the command
 $ terrad start
