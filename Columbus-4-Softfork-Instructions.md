@@ -1,7 +1,7 @@
 ## Instructions
 
 ### Fetch upgrade
-It uses [v0.4.1](https://github.com/terra-project/core/releases/tag/v0.4.1)
+It uses [core@v0.4.1](https://github.com/terra-project/core/releases/tag/v0.4.1).
 ```
 $ git fetch --all --tags
 $ git checkout v0.4.1
