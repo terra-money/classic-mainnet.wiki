@@ -1,0 +1,31 @@
+## Instructions
+
+### Fetch upgrade
+It uses [core@v0.4.2](https://github.com/terra-project/core/releases/tag/v0.4.2).
+```
+$ git fetch --all --tags
+$ git checkout v0.4.2
+```
+
+### Install new binary
+```
+$ make install
+```
+
+### Restart terrad node
+```
+# If you just run the command
+$ terrad start
+
+# If you use systemd
+$ sudo systemctl restart terrad
+```
+
+### Upgrade Time
+Please be ensure do upgrade before below time
+```
+MAINNET
+Tue Feb 23 2021 02:27:50 GMT+0000 (UTC)
+Tue Feb 23 2021 11:27:50 GMT+0900 (KST)
+Mon Feb 22 2021 18:27:50 GMT-0800 (PST)
+```
