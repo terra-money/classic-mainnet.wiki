@@ -14,7 +14,7 @@ $ make install
 
 ### Restart terrad node
 ```
-# If you are using the command
+# If you are using the command, make sure to stop the running process
 $ terrad start
 
 # If you are using systemd
