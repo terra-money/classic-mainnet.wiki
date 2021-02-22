@@ -1,23 +1,23 @@
 ## Instructions
 
-### Fetch upgrade
-It uses [core@v0.4.2](https://github.com/terra-project/core/releases/tag/v0.4.2).
+### Fetch the latest changes and checkout v0.4.2
+The latest version is [core@v0.4.2](https://github.com/terra-project/core/releases/tag/v0.4.2).
 ```
 $ git fetch --all --tags
 $ git checkout v0.4.2
 ```
 
-### Install new binary
+### Compile the source and install
 ```
 $ make install
 ```
 
 ### Restart terrad node
 ```
-# If you just run the command
+# If you are using the command
 $ terrad start
 
-# If you use systemd
+# If you are using systemd
 $ sudo systemctl restart terrad
 ```
 
