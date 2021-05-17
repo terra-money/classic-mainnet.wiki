@@ -176,7 +176,7 @@ We can still use `singleton` and `bucket`. But if you want more advanced storage
 
 
 ## Raw Querier migration
-The core now will just pass raw bytes without json encoding, so we can receive the query response as what the data was stored.
+The core now just returns raw bytes without json encoding, so we can receive the query response as what the data was stored.
 
 ```
 - let res: Binary = deps.querier.query(&QueryRequest::Wasm(WasmQuery::Raw {
