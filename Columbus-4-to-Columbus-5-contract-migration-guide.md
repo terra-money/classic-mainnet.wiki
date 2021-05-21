@@ -13,8 +13,8 @@ Overall process can be followed [here](https://github.com/terraswap/terraswap/co
 
 * Update `Cargo.toml`
 ```
-- schemers = "0.7"
-+ schemers = "0.8.1"
+- schemars = "0.7"
++ schemars = "0.8.1"
 ```
 
 ## Address API Changes
