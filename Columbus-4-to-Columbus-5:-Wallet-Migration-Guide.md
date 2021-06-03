@@ -13,7 +13,7 @@ Normal wallet developers only need to fix these two updates.
 
 #### */auth/accounts/{address}*
 
-`coins` field removed, you can use one of following endpoints 
+`coins` field removed from the response, you can use one of following endpoints to get `coins`
 * `/bank/balances/{address}` 
 * `/cosmos/bank/v1beta1/balances/{address}`
 * `/cosmos/bank/v1beta1/balances/{address}/{denom}`
