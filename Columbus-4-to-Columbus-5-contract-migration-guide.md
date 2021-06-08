@@ -190,3 +190,9 @@ The core now just returns raw bytes without json encoding, so we can receive the
 ```
 
 Also, `mock_querier` has to remove one `to_binary` from its raw query response.
+
+## Oracle Querier migration
+Any contracts, which are using terra oracle exchange rates querier, must change their implementation to use reverse exchange rates. The core was reporting exchange rates in reverse `QUOTE/BASE`, but it is fixed to return `BASE/QUOTE`.
+
+https://github.com/terra-money/core/issues/496
+
