@@ -105,6 +105,28 @@ pub fn migrate<S: Storage, A: Api, Q: Querier>(
 #[cfg_attr(not(feature = "library"), entry_point)]
 pub fn migrate(_deps: DepsMut, _env: Env, _msg: MigrateMsg) -> StdResult<Response> {
 ```
+## Messages into Sub-messages
+
+Combine messages and submessages on the Response object. The new format uses messages: Vec<SubMsg<T>>, so copy submessages content, and wrap old messages using SubMsg::new. Here is how to change messages:
+```
+let send = BankMsg::Send { to_address, amount };
+
+// before
+let res = Response {
+  messages: vec![send.into()],
+  ..Response::default()
+}
+
+// after
+let res = Response {
+  messages: vec![SubMsg::new(send)],
+  ..Response::default()
+}
+
+// alternate approach
+let mut res = Response::new();
+res.add_message(send);
+```
 
 ## Sub-messages & Reply
 The sub-messages feature can be used to get the response data or events from the executed contract. For example, if a contract wants to get the address of the child contract which is instantiated from the contract. The contract can send `MsgInstantiate` as sub-messages with `ReplyOn::Success` option like https://github.com/terraswap/terraswap/blob/7cf47f5e811fe0c4643a7cd09500702c1e7f3a6b/contracts/terraswap_factory/src/contract.rs#L128-L142.
