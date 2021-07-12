@@ -108,7 +108,7 @@ pub fn migrate(_deps: DepsMut, _env: Env, _msg: MigrateMsg) -> StdResult<Respons
 ## Messages into Sub-messages
 
 Combine messages and submessages on the Response object. The new format uses messages: Vec<SubMsg<T>>, so copy submessages content, and wrap old messages using SubMsg::new. Here is how to change messages:
-```
+```rust
 let send = BankMsg::Send { to_address, amount };
 
 // before
