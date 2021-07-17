@@ -4,7 +4,8 @@ As described in [CosmWasm Medium Post](https://medium.com/cosmwasm/a-path-to-cos
 Overall process can be followed [here](https://github.com/terraswap/terraswap/commit/7cf47f5e811fe0c4643a7cd09500702c1e7f3a6b) and also can see CosmWasm official [docs](https://github.com/CosmWasm/cosmwasm/blob/main/MIGRATING.md)
 
 ## Migrate Code Command
-After finishing contract migration, please execute `MigrateCode` message
+After finishing contract migration, please execute `MigrateCode` message.
+`MigrateCode` can be used only for once after chain upgrade.
 ```
 $ terrad tx wasm store ./{code.wasm} --from {keynote} \ 
   --migrate-code-id {codeID} --chain-id {chainID} \
