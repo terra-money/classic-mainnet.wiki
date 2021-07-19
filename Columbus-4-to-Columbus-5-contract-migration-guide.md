@@ -7,7 +7,7 @@ Overall process can be followed [here](https://github.com/terraswap/terraswap/co
 After finishing contract migration, please execute `MigrateCode` message.
 `MigrateCode` can be used only for once after chain upgrade.
 ```
-$ terrad tx wasm store ./{code.wasm} --from {keynote} \ 
+$ terrad tx wasm store ./{code.wasm} --from {keyname} \ 
   --migrate-code-id {codeID} --chain-id {chainID} \
   --node {nodeURL:26657} --gas-adjustment 1.3 \
   --gas auto --gas-prices 180.0ukrw
