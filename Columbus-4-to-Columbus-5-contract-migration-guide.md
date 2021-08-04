@@ -115,27 +115,25 @@ pub fn migrate<S: Storage, A: Api, Q: Querier>(
 #[cfg_attr(not(feature = "library"), entry_point)]
 pub fn migrate(_deps: DepsMut, _env: Env, _msg: MigrateMsg) -> StdResult<Response> {
 ```
-## Messages into Sub-messages
+## Response no longer be built using a structure literal
 
-Combine messages and submessages on the Response object. The new format uses messages: Vec<SubMsg<T>>, so copy submessages content, and wrap old messages using SubMsg::new. Here is how to change messages:
-```rust
+Response can no longer be built using a struct literal. Please use Response::new as well as relevant [builder-style setters](https://github.com/CosmWasm/cosmwasm/blob/402e3281ff5bc1cd7b4b3e36c2bb9914f07eaaf6/packages/std/src/results/response.rs#L103-L167) to set the data.
+
+This is a step toward better API stability.
+```diff
 let send = BankMsg::Send { to_address, amount };
 
-// before
-let res = Response {
-  messages: vec![send.into()],
-  ..Response::default()
-}
-
-// after
-let res = Response {
-  messages: vec![SubMsg::new(send)],
-  ..Response::default()
-}
-
-// alternate approach
-let mut res = Response::new();
-res.add_message(send);
+-     Ok(Response {
+-         messages: vec![SubMsg::new(send)],
+-         attributes: vec![attr("action", "burn"), attr("payout", msg.payout)],
+-         events: vec![],
+-         data: Some(data_msg.into()),
+-     })
++     Ok(Response::new()
++         .add_message(send)
++         .add_attribute("action", "burn")
++         .add_attribute("payout", msg.payout)
++         .set_data(data_msg))
 ```
 
 ## Sub-messages & Reply
@@ -222,6 +220,19 @@ The core now just returns raw bytes without json encoding, so we can receive the
 ```
 
 Also, `mock_querier` has to remove one `to_binary` from its raw query response.
+
+## Iterator is now default feature 
+  The `iterator` feature in `cosmwasm-std`, `cosmwasm-vm` and `cosmwasm-storage`
+  is now enabled by default. If you want to use it, you don't have to explicitly
+  enable it anymore.
+
+  If you don't want to use it, you **have to** disable default features when
+  depending on `cosmwasm-std`. Example:
+
+  ```diff
+  - cosmwasm-std = { version = "0.15.0" }
+  + cosmwasm-std = { version = "0.16.0", default-features = false }
+  ```
 
 ## Oracle Querier migration
 Any contracts, which are using terra oracle exchange rates querier, must change their implementation to use reverse exchange rates. The core was reporting exchange rates in reverse `QUOTE/BASE`, but it is fixed to return `BASE/QUOTE`.
