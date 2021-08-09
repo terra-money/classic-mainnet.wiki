@@ -81,7 +81,7 @@ If you want to migrate the interface to new Protobuf style endpoint, you can ref
 
 ### Transfer Event Format
 `coin_received` & `coin_spent` events are added. 
-the value of `message.action` has been changed to use protobuf namespace. (e.g. formal send becomes /cosmos.bank.v1beta1.MsgSend)
+The value of `message.action` has been changed to use protobuf namespace. (e.g. formal send becomes /cosmos.bank.v1beta1.MsgSend)
 
 ```
 {
