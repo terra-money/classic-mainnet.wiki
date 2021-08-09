@@ -81,7 +81,7 @@ If you want to migrate the interface to new Protobuf style endpoint, you can ref
 
 ### Transfer Event Format
 `coin_received` & `coin_spent` events are added. 
-`message.action` has been changed to protobuf style.
+the value of `message.action` has been changed to use protobuf namespace.
 
 ```
 {
