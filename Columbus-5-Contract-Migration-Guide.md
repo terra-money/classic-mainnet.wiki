@@ -1,7 +1,8 @@
 # Migration
 As described in [CosmWasm Medium Post](https://medium.com/cosmwasm/a-path-to-cosmwasm-1-0-13ec59934898), Terra went live with CosmWasm 0.10 version in September 2020. Since the interface between the latest CosmWasm and the existing contract is not compatible, the contract code must be migrated.
 
-Overall process can be followed [here](https://github.com/terraswap/terraswap/compare/columbus-5) and also can see CosmWasm official [docs](https://github.com/CosmWasm/cosmwasm/blob/main/MIGRATING.md)
+* Terraswap migration [example](https://github.com/terraswap/terraswap/compare/columbus-5)
+* CosmWasm official migration [guide](https://github.com/CosmWasm/cosmwasm/blob/main/MIGRATING.md)
 
 ## Migrate Code Command
 After finishing contract migration, please execute `MigrateCode` message.
