@@ -13,7 +13,7 @@ $ terrad tx wasm store ./{code.wasm} --from {keyname} \
   --node {nodeURL:26657} --gas-adjustment 1.3 \
   --gas auto --gas-prices 180.0ukrw
 ```
-
+> Caution: wasm store —migrate-code-id can only be done once. However, you can still use wasm migrate for another migration.
 ## Build Script
 
 * Update `.cargo/config`
