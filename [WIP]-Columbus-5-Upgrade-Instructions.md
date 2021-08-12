@@ -121,7 +121,7 @@ build_tags: netgo,ledger
 
 8. Init terra home:
 
-   Default terrad home path changed to `~/.terra` from `~/.terrad`. Also there are a lot of configuration changes, so we recommend to reinitiate the terrad home and reconfigure the setting as you want to.
+   Default terrad home path changed to `~/.terra` from `~/.terrad`. Also there are a lot of configuration changes, so we recommend to reinitiate the terrad home and reconfigure the setting.
 
    ```
    $ terrad init
@@ -192,3 +192,10 @@ pruning-keep-recent = "0"
 pruning-keep-every = "0"
 pruning-interval = "0"
 ```
+
+### Breaking Changes
+For JavaScript developers: npm i -S @terra-money/terra.js@^2
+
+* CosmosSDK breaking changes: [here](https://docs.cosmos.network/master/migrations/rest.html)
+* Wallet Migration Guide: [here](https://github.com/terra-money/mainnet/wiki/Columbus-5-Wallet-Migration-Guide)
+* Contract Migration Guide: [here](https://github.com/terra-money/mainnet/wiki/Columbus-5-Contract-Migration-Guide)
