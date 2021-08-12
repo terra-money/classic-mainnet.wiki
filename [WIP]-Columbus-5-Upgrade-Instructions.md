@@ -49,7 +49,7 @@ In the event that the upgrade does not succeed, validators and operators must do
 
 Note: It is assumed you are currently operation a full-node running v0.4.6 of the Terra application.
 
-If you are not a validator, please wait util the genesis is uploaded on [this repo](https://github.com/terra-money/mainnet) and follow the steps 4, 5, 8, and 9.
+If you are not a validator, please wait util the genesis link is uploaded on [this repo](https://github.com/terra-money/mainnet) and follow the steps 4, 5, 8, and 9.
 
 1. Verify you are currently running the correct version (v0.4.6) of the Core:
 
@@ -126,13 +126,15 @@ If you are not a validator, please wait util the genesis is uploaded on [this re
 
    ```shell
    $ terrad init
+   # If you did not follow the steps above to create Genesis.json, you will need to download genesis.json from us
+   # $ wget [PLACEHOLDER]
    $ mv ./genesis.json ~/.terra/config/
 
    # only for validator nodes
    $ cp ~/.terrad/config/node_key.json ~/.terrad/config/priv_validator_key.json ~/.terra/config/
    ```
 
-10. Update the config files:
+9. Update the config files:
 
 * `rest-server moved into terrad from terracli, so you need to activate this service from `[api]` section of `~/.terra/config/app.toml`.
 
