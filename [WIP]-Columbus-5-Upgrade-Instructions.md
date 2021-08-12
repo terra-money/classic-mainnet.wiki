@@ -53,15 +53,15 @@ If you are not a validator, please wait util the genesis is uploaded on [this re
 
 1. Verify you are currently running the correct version (v0.4.6) of the Core:
 
-```
-$ terrad version --long
-name: terra
-server_name: terrad
-client_name: terracli
-version: 0.4.6
-commit: c39ed2804dbb625c283d1cd11fac8d3bc79ff328
-build_tags: netgo,ledger
-```
+   ```shell
+   $ terrad version --long
+   name: terra
+   server_name: terrad
+   client_name: terracli
+   version: 0.4.6
+   commit: c39ed2804dbb625c283d1cd11fac8d3bc79ff328
+   build_tags: netgo,ledger
+   ```
 
 2. Export existing state from the `columbus-4`:
 
@@ -69,12 +69,13 @@ build_tags: netgo,ledger
 
    Before exporting state via the following command, the terrad binary must be stopped!
 
-   ```
+   ```shell
    $ terrad export --height=4460000 > columbus-4-genesis-export.json
    ```
 
 3. Verify the SHA256 of the (sorted) exported genesis file:
-   ```
+
+   ```shell
    $ jq -S -c -M "" columbus-4-genesis-export.json | shamus -a 256
    [PLACEHOLDER] columbus-4-genesis-export.json
    ```
@@ -83,13 +84,13 @@ build_tags: netgo,ledger
 
    **NOTE**: Go 1.16+ is required!
 
-   ```
+   ```shell
    $ git clone https://github.com/terra-money/core; cd core; git checkout v0.5.0; make install
    ```
 
 5. Verify you are currently running the correct version (v0.5.0) of the Core:
 
-   ```
+   ```shell
    $ terrad version
    name: terra
    server_name: terrad
@@ -100,7 +101,7 @@ build_tags: netgo,ledger
 
 6. Migrate exported state from columbus-4 to the new columbus-5 version:
 
-   ```
+   ```shell
    $ terrad migrate ./columbus-4-genesis-export.json --chain-id=columbus-5 --initial-height=4460001 --genesis-time=[PLACEHOLDER] [--replacement-cons-keys ./pubkey-replace.json] > genesis.json
    ```
 
@@ -108,13 +109,13 @@ build_tags: netgo,ledger
 
    An example shell command(tested on OS X Big Sur) to compute this value is:
 
-   ```
-   curl http://public-node.terra.dev:26657/block\?height\=3820000 | jq -r '.result["block"]["header"]["time"]'|xargs -0 date -v +90M  -j  -f "%Y-%m-%dT%H:%M:%S" +"%Y-%m-%dT%H:%M:%SZ"
+   ```shell
+   $ curl http://public-node.terra.dev:26657/block\?height\=3820000 | jq -r '.result["block"]["header"]["time"]'|xargs -0 date -v +90M  -j  -f "%Y-%m-%dT%H:%M:%S" +"%Y-%m-%dT%H:%M:%SZ"
    ```
 
 7. Verify the SHA256 of the final genesis JSON:
 
-   ```
+   ```shell
    $ jq -S -c -M "" genesis.json | shamus -a 256
    [PLACEHOLDER] genesis.json
    ```
@@ -123,16 +124,19 @@ build_tags: netgo,ledger
 
    Default terrad home path changed to `~/.terra` from `~/.terrad`. Also there are a lot of configuration changes, so we recommend to reinitiate the terrad home and reconfigure the setting.
 
-   ```
+   ```shell
    $ terrad init
    $ mv ./genesis.json ~/.terra/config/
+
+   # only for validator nodes
    $ cp ~/.terrad/config/node_key.json ~/.terrad/config/priv_validator_key.json ~/.terra/config/
    ```
 
 10. Update the config files:
 
 * `rest-server moved into terrad from terracli, so you need to activate this service from `[api]` section of `~/.terra/config/app.toml`.
-```
+
+```toml
 ###############################################################################
 ###                           API Configuration                             ###
 ###############################################################################
@@ -150,7 +154,8 @@ address = "tcp://0.0.0.0:1317"
 ```
 
 * all `wasm.toml` configs moved into `[wasm]` section of `app.toml`.
-```
+
+```toml
 [wasm]
 # The maximum gas amount can be spent for contract query.
 # The contract query will invoke contract execution vm,
@@ -165,7 +170,8 @@ contract-memory-cache-size = "500"
 ```
 
 * tx indexing configs are also moved into `app.toml`
-```
+
+```toml
 # IndexEvents defines the set of events in the form {eventType}.{attributeKey},
 # which informs Tendermint what to index. If empty, all events will be indexed.
 #
@@ -175,7 +181,8 @@ index-events = []
 ```
 
 * Please update min-gas-prices and pruning setting 
-```
+
+```toml
 # The minimum gas prices a validator is willing to accept for processing a
 # transaction. A transaction's fees must meet the minimum of any denomination
 # specified in this config (e.g. 0.25token1;0.0001token2).
