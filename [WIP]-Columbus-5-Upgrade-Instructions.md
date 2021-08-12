@@ -1,0 +1,194 @@
+### Instructions
+
+The following document describes the necessary steps involved that full-node operators must take in order to upgrade from `columbus-4` to `columbus-5`. The Terra team will post an official updated genesis file, but it is recommended that validators execute the following instructions in order to verify the resulting genesis file.
+
+### Hardware Recommendation
+* CPU: Compute Optimized 4x cores
+* Ram: 16GB (32GB for export genesis)
+* storage: 1TB
+
+### Export Height
+
+The export height is `4,460,000` and estimated halt time is
+```
+Thu Sep 09 2021 08:00:00 GMT+0000 (UTC)
+Thu Sep 09 2021 00:00:00 GMT-0800 (PST)
+Thu Sep 09 2021 17:00:00 GMT+0900 (KST)
+```
+when average block time is 6.8s.
+
+### Preliminary
+
+Many changes have occurred to the [Cosmos SDK Starport](https://github.com/cosmos/cosmos-sdk/releases/tag/v0.43.0) and the [CosmWasm](https://github.com/CosmWasm/cosmwasm/releases/tag/v0.16.0) since the latest major upgrade (`columbus-4`). These changes notably consist of many new features, protocol changes, and application structural changes that favor developer ergonomics and application development.
+
+[Core@v0.5.0](https://github.com/terra-money/core/releases/tag/v0.5.0) is what full node operators will upgrade to and run in this next major upgrade.
+
+### Major Updates
+
+1. Bump CosmosSDK to [v0.43.0](https://github.com/cosmos/cosmos-sdk/releases/tag/v0.43.0) (Stargate)
+2. Bump CosmWasm to [v0.16.0](https://github.com/CosmWasm/cosmwasm/releases/tag/v0.16.0)
+3. Change seigniorage distribution logic as follow and set `reward_weight` to 1 
+    1. `reward_weight` portion of the seigniorage to be burned
+    2. `1-reward_weight` parameter to go to the community pool
+4. Dividend swap fees to faithful oracles instead of burn
+5. Support IBC [v1.0.0](https://github.com/cosmos/ibc-go/releases/tag/v1.0.0)
+
+### Risks
+
+As a validator performing the upgrade procedure on your consensus nodes carries a heightened risk of double-signing and being slashed. The most important piece of this procedure is verifying your software version and genesis file hash before starting your validator and signing.
+
+The riskiest thing a validator can do is discover that they made a mistake and repeat the upgrade procedure again during the network startup. If you discover a mistake in the process, the best thing to do is wait for the network to start before correcting it. If the network is halted and you have started with a different genesis file than the expected one, seek advice from a Terra developer before resetting your validator.
+
+### Recovery
+
+Prior to exporting columbus-4 state, validators are encouraged to take a full data snapshot at the export height before proceeding. Snapshotting depends heavily on infrastructure, but generally this can be done by backing up the `.terracli` and `.terrad` directories.
+
+In the event that the upgrade does not succeed, validators and operators must downgrade back to v0.4.6 of the Terra application and restore to their latest snapshot before restarting their nodes.
+
+### Upgrade Procedure
+
+Note: It is assumed you are currently operation a full-node running v0.4.6 of the Terra application.
+
+If you are not a validator, please wait util the genesis is uploaded on [this repo](https://github.com/terra-money/mainnet) and follow the steps from 8.
+
+1. Verify you are currently running the correct version (v0.4.6) of the Core:
+
+```
+$ terrad version --long
+name: terra
+server_name: terrad
+client_name: terracli
+version: 0.4.6
+commit: c39ed2804dbb625c283d1cd11fac8d3bc79ff328
+build_tags: netgo,ledger
+```
+
+2. Export existing state from the `columbus-4`:
+
+   **NOTE**: It is recommended for validators and operators to take a full data snapshot at the export height before proceeding in case the upgrade does not go as planned or if not enough voting power comes online in a sufficient and agreed upon amount of time. In such a case, the chain will fallback to continue operating `columbus-4`. See [Recovery](#Recovery) for details on how to proceed.
+
+   Before exporting state via the following command, the terrad binary must be stopped!
+
+   ```
+   $ terrad export --height=4460000 > columbus-4-genesis-export.json
+   ```
+
+3. Verify the SHA256 of the (sorted) exported genesis file:
+   ```
+   $ jq -S -c -M "" columbus-4-genesis-export.json | shamus -a 256
+   [PLACEHOLDER] columbus-4-genesis-export.json
+   ```
+
+4. At this point you now have a valid exported genesis state! All further steps now require [v0.5.0 of Core](https://github.com/terra-money/core/releases/tag/v0.5.0).
+
+   **NOTE**: Go 1.16+ is required!
+
+   ```
+   $ git clone https://github.com/terra-money/core; cd core; git checkout v0.5.0; make install
+   ```
+
+5. Verify you are currently running the correct version (v0.5.0) of the Core:
+
+   ```
+   $ terrad version
+   name: terra
+   server_name: terrad
+   version: 0.5.0
+   commit: d6037b9a12c8bf6b09fe861c8ad93456aac5eebb
+   build_tags: netgo,ledger
+   ```
+
+6. Migrate exported state from columbus-4 to the new columbus-5 version:
+
+   ```
+   $ terrad migrate ./columbus-4-genesis-export.json --chain-id=columbus-5 --initial-height=4460001 --genesis-time=[PLACEHOLDER] [--replacement-cons-keys ./pubkey-replace.json] > genesis.json
+   ```
+
+   Genesis time should be computed relative to the blocktime of `4,460,000`. The genesis time shall be the blocktime of `4,460,000` + `90` minutes with the subseconds truncated.
+
+   An example shell command(tested on OS X Big Sur) to compute this value is:
+
+   ```
+   curl http://public-node.terra.dev:26657/block\?height\=3820000 | jq -r '.result["block"]["header"]["time"]'|xargs -0 date -v +90M  -j  -f "%Y-%m-%dT%H:%M:%S" +"%Y-%m-%dT%H:%M:%SZ"
+   ```
+
+7. Verify the SHA256 of the final genesis JSON:
+
+   ```
+   $ jq -S -c -M "" genesis.json | shamus -a 256
+   [PLACEHOLDER] genesis.json
+   ```
+
+8. Init terra home:
+
+   Default terrad home path changed to `~/.terra` from `~/.terrad`. Also there are a lot of configuration changes, so we recommend to reinitiate the terrad home and reconfigure the setting as you want to.
+
+   ```
+   $ terrad init
+   $ mv ./genesis.json ~/.terra/config/
+   $ cp ~/.terrad/config/node_key.json ~/.terrad/config/priv_validator_key.json ~/.terra/config/
+   ```
+
+10. Update the config files:
+
+* `rest-server moved into terrad from terracli, so you need to activate this service from `[api]` section of `~/.terra/config/app.toml`.
+```
+###############################################################################
+###                           API Configuration                             ###
+###############################################################################
+
+[api]
+
+# Enable defines if the API server should be enabled.
+enable = true
+
+# Swagger defines if swagger documentation should automatically be registered.
+swagger = true
+
+# Address defines the API server to listen on.
+address = "tcp://0.0.0.0:1317"
+```
+
+* all `wasm.toml` configs moved into `[wasm]` section of `app.toml`.
+```
+[wasm]
+# The maximum gas amount can be spent for contract query.
+# The contract query will invoke contract execution vm,
+# so we need to restrict the max usage to prevent DoS attack
+contract-query-gas-limit = "3000000"
+
+# The flag to specify whether print contract logs or not
+contract-debug-mode = "false"
+
+# The WASM VM memory cache size in MiB not bytes
+contract-memory-cache-size = "500"
+```
+
+* tx indexing configs are also moved into `app.toml`
+```
+# IndexEvents defines the set of events in the form {eventType}.{attributeKey},
+# which informs Tendermint what to index. If empty, all events will be indexed.
+#
+# Example:
+# ["message.sender", "message.recipient"]
+index-events = []
+```
+
+* Please update min-gas-prices and pruning setting 
+```
+# The minimum gas prices a validator is willing to accept for processing a
+# transaction. A transaction's fees must meet the minimum of any denomination
+# specified in this config (e.g. 0.25token1;0.0001token2).
+minimum-gas-prices = "0.01133uluna,0.104938usdr,0.15uusd,169.77ukrw,428.571umnt,0.125ueur,0.98ucny,16.37ujpy,0.11ugbp,10.88uinr,0.19ucad,0.14uchf,0.19uaud,0.2usgd,4.62uthb,1.25usek,1.25unok,0.9udkk,2180.0uidr,7.6uphp"
+
+# default: the last 100 states are kept in addition to every 500th state; pruning at 10 block intervals
+# nothing: all historic states will be saved, nothing will be deleted (i.e. archiving node)
+# everything: all saved states will be deleted, storing only the current state; pruning at 10 block intervals
+# custom: allow pruning options to be manually specified through 'pruning-keep-recent', 'pruning-keep-every', and 'pruning-interval'
+pruning = "default"
+
+# These are applied if and only if the pruning strategy is custom.
+pruning-keep-recent = "0"
+pruning-keep-every = "0"
+pruning-interval = "0"
+```
