@@ -76,7 +76,7 @@ If you are not a validator, please wait util the genesis link is uploaded on [th
 3. Verify the SHA256 of the (sorted) exported genesis file:
 
    ```shell
-   $ jq -S -c -M "" columbus-4-genesis-export.json | shamus -a 256
+   $ jq -S -c -M "" columbus-4-genesis-export.json | shasum -a 256
    [PLACEHOLDER] columbus-4-genesis-export.json
    ```
 
