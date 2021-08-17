@@ -116,7 +116,7 @@ If you are not a validator, please wait util the genesis link is uploaded on [th
 7. Verify the SHA256 of the final genesis JSON:
 
    ```shell
-   $ jq -S -c -M "" genesis.json | shamus -a 256
+   $ jq -S -c -M ".app_state.oracle.miss_counters|=sort_by(.validator_address)|.app_state.oracle.feeder_delegations|=sort_by(.validator_address)|.app_state.oracle.exchange_rates|=sort_by(.denom)|.app_state.oracle.tobin_taxes|=sort_by(.denom)|.app_state.treasury.tax_caps|=sort_by(.denom)" genesis.json | shamus -a 256
    [PLACEHOLDER] genesis.json
    ```
 
