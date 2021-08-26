@@ -21,7 +21,7 @@ when average block time is 6.8s.
 
 Many changes have occurred to the [Cosmos SDK Starport](https://github.com/cosmos/cosmos-sdk/releases/tag/v0.43.0) and the [CosmWasm](https://github.com/CosmWasm/cosmwasm/releases/tag/v0.16.0) since the latest major upgrade (`columbus-4`). These changes notably consist of many new features, protocol changes, and application structural changes that favor developer ergonomics and application development.
 
-[Core@v0.5.0](https://github.com/terra-money/core/releases/tag/v0.5.0) is what full node operators will upgrade to and run in this next major upgrade.
+[Core@v0.5.2](https://github.com/terra-money/core/releases/tag/v0.5.2) is what full node operators will upgrade to and run in this next major upgrade.
 
 ### Major Updates
 
@@ -80,22 +80,22 @@ If you are not a validator, please wait util the genesis link is uploaded on [th
    [PLACEHOLDER] columbus-4-genesis-export.json
    ```
 
-4. At this point you now have a valid exported genesis state! All further steps now require [v0.5.0 of Core](https://github.com/terra-money/core/releases/tag/v0.5.0).
+4. At this point you now have a valid exported genesis state! All further steps now require [v0.5.2 of Core](https://github.com/terra-money/core/releases/tag/v0.5.2).
 
    **NOTE**: Go 1.16+ is required!
 
    ```shell
-   $ git clone https://github.com/terra-money/core; cd core; git checkout v0.5.0; make install
+   $ git clone https://github.com/terra-money/core; cd core; git checkout v0.5.2; make install
    ```
 
-5. Verify you are currently running the correct version (v0.5.0) of the Core:
+5. Verify you are currently running the correct version (v0.5.2) of the Core:
 
    ```shell
    $ terrad version
    name: terra
    server_name: terrad
-   version: 0.5.0
-   commit: d6037b9a12c8bf6b09fe861c8ad93456aac5eebb
+   version: 0.5.2
+   commit: acfef09c66d464c40a513ad5ebff68d3f5790143
    build_tags: netgo,ledger
    ```
 
