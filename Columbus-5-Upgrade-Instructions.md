@@ -1,6 +1,6 @@
 ### Instructions
 
-The following document describes the necessary steps involved that full-node operators must take in order to upgrade from `columbus-4` to `columbus-5`. The Terra team will post an official updated genesis file, but it is recommended that validators execute the following instructions in order to verify the resulting genesis file.
+The following document describes the necessary steps involved that full-node operators must take in order to upgrade from `columbus-4` to `columbus-5`. The Terra team will post an official updated genesis file, but it is recommended that validators execute the instructions outlined in this document to independently verify the genesis file.
 
 ### Hardware Recommendation
 * CPU: Compute Optimized 4x cores
@@ -9,13 +9,14 @@ The following document describes the necessary steps involved that full-node ope
 
 ### Export Height
 
-The export height is `4,460,000` and estimated halt time is
+The export height is `4,724,000` and estimated halt time is
 ```
-Thu Sep 09 2021 08:00:00 GMT+0000 (UTC)
-Thu Sep 09 2021 00:00:00 GMT-0800 (PST)
-Thu Sep 09 2021 17:00:00 GMT+0900 (KST)
+Wed Sep 29 2021 20:30:00 GMT+0000 (PDT)
+Thu Sep 30 2021 03:30:00 GMT-0800 (UTC)
+Thu Sep 30 2021 12:30:00 GMT+0900 (KST)
 ```
-when average block time is 6.8s.
+
+estimated using an average block time of 6.8s.
 
 ### Preliminary
 
@@ -25,13 +26,13 @@ Many changes have occurred to the [Cosmos SDK Starport](https://github.com/cosmo
 
 ### Major Updates
 
-1. Bump CosmosSDK to [v0.43.0](https://github.com/cosmos/cosmos-sdk/releases/tag/v0.43.0) (Stargate)
+1. Bump CosmosSDK to [v0.43.0](https://github.com/cosmos/cosmos-sdk/releases/tag/v0.44.0) (Stargate)
 2. Bump CosmWasm to [v0.16.0](https://github.com/CosmWasm/cosmwasm/releases/tag/v0.16.0)
 3. Change seigniorage distribution logic as follow and set `reward_weight` to 1 
     1. `reward_weight` portion of the seigniorage to be burned
     2. `1-reward_weight` parameter to go to the community pool
 4. Dividend swap fees to faithful oracles instead of burn
-5. Support IBC [v1.0.0](https://github.com/cosmos/ibc-go/releases/tag/v1.0.0)
+5. Support IBC [v1.0.0](https://github.com/cosmos/ibc-go/releases/tag/v1.0.1)
 
 ### Risks
 
@@ -102,10 +103,10 @@ If you are not a validator, please wait util the genesis link is uploaded on [th
 6. Migrate exported state from columbus-4 to the new columbus-5 version:
 
    ```shell
-   $ terrad migrate ./columbus-4-genesis-export.json --chain-id=columbus-5 --initial-height=4460001 --genesis-time=[PLACEHOLDER] [--replacement-cons-keys ./pubkey-replace.json] > genesis.json
+   $ terrad migrate ./columbus-4-genesis-export.json --chain-id=columbus-5 --initial-height=4724001 --genesis-time=[PLACEHOLDER] [--replacement-cons-keys ./pubkey-replace.json] > genesis.json
    ```
 
-   Genesis time should be computed relative to the blocktime of `4,460,000`. The genesis time shall be the blocktime of `4,460,000` + `90` minutes with the subseconds truncated.
+   Genesis time should be computed relative to the blocktime of `4,724,000`. The genesis time shall be the blocktime of `4,724,000` + `90` minutes with the subseconds truncated.
 
    An example shell command(tested on OS X Big Sur) to compute this value is:
 
