@@ -12,7 +12,7 @@ Columbus-5 is the latest iteration of the Terra mainnet, which introduces many i
 
 ## Contract Migration
 
-Most of the information in this section can also be found in the previously released [Columbus 5 Contract Migration Guide](https://github.com/terra-money/mainnet/wiki/Columbus-5-Contract-Migration-Guide).
+> Most of the information in this section can also be found in the previously released [Columbus 5 Contract Migration Guide](https://github.com/terra-money/mainnet/wiki/Columbus-5-Contract-Migration-Guide).
 
 As described in the [CosmWasm Medium Post](https://medium.com/cosmwasm/a-path-to-cosmwasm-1-0-13ec59934898), Terra went live with CosmWasm 0.10 in September 2020. CosmWasm has released several versions since then, and the existing contract interface is no longer compatible. With the release of Columbus-5, Terra will adopt the latest interface and use CosmWasm 0.16. All contracts currently deployed must be updated and migrated.
 
@@ -231,8 +231,7 @@ This is a very powerful feature that enables new mechanisms to be created.
 
 - `HumanAddr` is deprecated in favor of  `String`.  `HumanAddr` has no significant safety bonus over `String` and is just a marker type. The new type `Addr` holds validated addresses, created via `Addr::unchecked`, `Api::addr_validate`, `Api::addr_humanize` and JSON deserialization.
 
-Warning
-In order to maintain type safety, deserialization into `Addr` must only be done from trusted sources like a contract's state or a query response. User inputs must be deserialized into `String`.
+> **Warning:** In order to maintain type safety, deserialization into `Addr` must only be done from trusted sources like a contract's state or a query response. User inputs must be deserialized into `String`.
 
 - `deps.api.human_address(&CanonicalAddr)` ⇒ `deps.api.addr_humanize(&str)`
 - `deps.api.canonical_address(&HumanAddr)` ⇒ `deps.api.addr_canonicalize(&str)`
@@ -329,8 +328,7 @@ The chain now returns raw bytes without json encoding to receive the query respo
 
 ### Oracle querier breaking change
 
-Warning
-This change is not related to the CosmWasm upgrade but rather to a change in the terra oracle query interface applied in [this issue](https://github.com/terra-money/core/issues/496).
+> **Warning:** This change is not related to the CosmWasm upgrade but rather to a change in the terra oracle query interface applied in [this issue](https://github.com/terra-money/core/issues/496).
 
 Any contracts using terra oracle exchange rates querier must change their implementation to use reverse exchange rates. The core was reporting exchange rates in reverse `QUOTE/BASE`, but it is fixed to return `BASE/QUOTE`.
 
@@ -444,8 +442,7 @@ The creator account will be authorized to execute the code migration by storing 
     - `code_id`: the code to migrate
     - `wasm_byte_code`: the new updated wasm code
 
-Warning
-This operation can only be executed one time for each code id
+> **Warning:** This operation can only be executed one time for each code id
 
 Execute contract migration with `MsgMigrateCode`.
 
@@ -521,8 +518,7 @@ A return of  `code_hash` signals a successful migration:
 
 ### Verify Tequila contract migration on LocalTerra
 
-Warning
-Code migration can only be executed once for each code id. It is highly recommended to test migration before doing it on mainnet. 
+> **Warning:** Code migration can only be executed once for each code id. It is highly recommended to test migration before doing it on mainnet. 
 
 We provide a tool to export and modify genesis files for bootstrapping a LocalTerra network with the state needed for testing Migration.
 
