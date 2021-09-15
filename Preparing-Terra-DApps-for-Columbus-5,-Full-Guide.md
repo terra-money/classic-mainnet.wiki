@@ -607,7 +607,7 @@ After having a LocalTerra running with an exported genesis, you can execute the 
 - Anchor.js
     - Interfaces remain the same.
     - Use with the compatible Columbus-5 Terra.js.
-    - For now, the alpha version is out:  [`1.2.0-alpha.2`](https://www.npmjs.com/package/@anchor-protocol/anchor.js/v/1.2.0-alpha.2).
+    - For now, the alpha version is out:  [`1.2.0-alpha.x`](https://www.npmjs.com/package/@anchor-protocol/anchor.js).
 - AnchorEarn
     - Interfaces remain the same.
     - Use with the compatible Columbus-5 Terra.js.
