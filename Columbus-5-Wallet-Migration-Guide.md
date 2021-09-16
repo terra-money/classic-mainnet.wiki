@@ -6,9 +6,9 @@ Columbus-5 upgrade is designed to support almost all legacy interface for legacy
 * [CosmWasm migration guide](https://github.com/terra-money/mainnet/wiki/Columbus-5-Contract-Migration-Guide)
 
 ## Breaking Changes V2
-Cosmos Team found vulnerability in legacy tx support, so they removed legacy `/txs` endpoints from [v0.44.0](https://github.com/cosmos/cosmos-sdk/releases/tag/v0.44.0).
+Cosmos Team found vulnerability in legacy tx support, so they removed legacy `[POST] /txs` endpoints from [v0.44.0](https://github.com/cosmos/cosmos-sdk/releases/tag/v0.44.0).
 
-To avoid sudden big changes, Terra introduces custom endpoint `/txs` endpiont which internally converts the legacy tx to a new proto style tx with some additional inputs and broadcasts converted txs.
+To avoid sudden big changes, Terra introduces custom endpoint `[POST] /txs` endpiont which internally converts the legacy tx to a new proto style tx with some additional inputs and broadcasts converted txs.
 
 > This new feature is applied in terra.js@v2.0.6.
 ```js
