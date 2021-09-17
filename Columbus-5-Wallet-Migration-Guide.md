@@ -11,7 +11,8 @@ The Cosmos team found vulnerabilities in legacy tx support. To remedy this issue
 
 ### Proto Tx
 
-To avoid sudden large changes, Columbus-5 introduces the custom endpoint `[POST] /txs`. This endpoint internally converts the legacy tx to a new proto style tx with some additional inputs and then broadcasts the converted txs. See [PR 551](https://github.com/terra-money/core/pull/551) for more information.
+To avoid sudden large changes, Columbus-5 introduces the custom endpoint `[POST] /txs`. This endpoint internally converts the legacy tx to a new proto style tx with some additional inputs and then broadcasts the converted txs. 
+See [PR 551](https://github.com/terra-money/core/pull/551) for more information.
 
 This new feature is applied in terra.js@v2.0.8:
 
