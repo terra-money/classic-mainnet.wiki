@@ -21,8 +21,7 @@ To avoid sudden big changes, Terra introduces custom endpoint `[POST] /txs` endp
    // users can skip this field as well, but the users who are sending tx faster than 
    // block time need to provide this field.
   "sequences": ["1", "2"],
-  "fee_granter": "",
-  "timeout_height": "10"
+  "fee_granter": ""
 }
 ```
 
