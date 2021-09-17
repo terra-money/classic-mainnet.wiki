@@ -8,12 +8,6 @@ Columbus-5 is designed to support almost all legacy interfaces for legacy servic
 ## Breaking Changes V2
 
 The Cosmos team found vulnerabilities in legacy tx support. To remedy this issue, they removed legacy `[POST] /txs` endpoints from [v0.44.0](https://github.com/cosmos/cosmos-sdk/releases/tag/v0.44.0).
-Wallet developers and terra.js users need to update their program to use Terra's custom `/txs` end point or the new proto style `/cosmos/tx/v1beta1/txs`.
-
-### Terra.js
-
-- v2.0.8 - supports legacy endpoint `/txs` with other legacy query endpoints.
-- v2.1.0 - supports new style endpoints with whole proto support.
 
 ### Proto Tx
 
@@ -60,6 +54,13 @@ PLease be aware that with this update, generated txbytes differ from legacy:
 To generate a proper txhash offline, use proto encoding for a new proto txbytes.
 
 We are keeping the **proto** libraries in https://github.com/terra-money/terra.proto. Use these libraries or leave issues for new language support.
+
+### Terra.js
+
+Wallet developers and terra.js users need to update their program to use Terra's custom `/txs` end point or the new proto style `/cosmos/tx/v1beta1/txs`:
+
+- v2.0.8 - supports legacy endpoint `/txs` with other legacy query endpoints.
+- v2.1.0 - supports new style endpoints with whole proto support.
 
 ## Breaking Changes on Tx Generation
 
