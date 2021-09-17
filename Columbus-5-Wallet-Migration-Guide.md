@@ -8,7 +8,7 @@ Columbus-5 is designed to support almost all legacy interfaces for legacy servic
 ## Breaking Changes V2
 
 The Cosmos team found vulnerabilities in legacy tx support. To remedy this issue, they removed legacy `[POST] /txs` endpoints from [v0.44.0](https://github.com/cosmos/cosmos-sdk/releases/tag/v0.44.0).
-Wallet developers and terra.js users need to update their program to use the custom `/txs` end point or the new proto style `/cosmos/tx/v1beta1/txs`.
+Wallet developers and terra.js users need to update their program to use Terra's custom `/txs` end point or the new proto style `/cosmos/tx/v1beta1/txs`.
 
 ### Terra.js
 
