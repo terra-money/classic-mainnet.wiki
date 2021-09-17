@@ -1,0 +1,26 @@
+
+This is a chronological list of all the official Columbus-5 announcements for Terra, Mirror, and Anchor.
+
+## Terra
+
+[@terra_money](https://twitter.com/terra_money)
+
+1. [August 11, 2021](https://twitter.com/terra_money/status/1425605284244992005)
+2. [August 16, 2021](https://twitter.com/terra_money/status/1427460712914464769)
+3. [August 25, 2021](https://twitter.com/terra_money/status/1430662406548582402)
+4. [August 31, 2021](https://twitter.com/terra_money/status/1432927061849427968)
+5. [September 13, 2021](https://twitter.com/terra_money/status/1437584120251490306)
+
+## Anchor
+
+[@anchor_protocol](https://twitter.com/anchor_protocol)
+
+1. [September 7, 2021](https://twitter.com/anchor_protocol/status/1435413315488927745)
+2. [September 15, 2021](https://twitter.com/anchor_protocol/status/1438311757458534403)
+
+## Mirror
+
+[@mirror_protocol](https://twitter.com/mirror_protocol)
+
+1. [September 8, 2021](https://twitter.com/mirror_protocol/status/1435824860496752640)
+2. [September 13, 2021](https://twitter.com/mirror_protocol/status/1438352057660936200)
