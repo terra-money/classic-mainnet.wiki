@@ -10,7 +10,7 @@ Cosmos Team found vulnerability in legacy tx support, so they removed legacy `[P
 
 To avoid sudden big changes, Terra introduces custom endpoint `[POST] /txs` endpiont which internally converts the legacy tx to a new proto style tx with some additional inputs and broadcasts converted txs. [details](https://github.com/terra-money/core/pull/551)
 
-> This new feature is applied in terra.js@v2.0.6.
+> This new feature is applied in terra.js@v2.0.8.
 ```js
 {
   "tx": StdTx,
@@ -37,7 +37,7 @@ you can use this libraries or please left issue for new language support.
 
 ### Terra.js
 
-* v2.0.6 - still support legacy endpoint `/txs` with other legacy query endpoints.
+* v2.0.8 - still support legacy endpoint `/txs` with other legacy query endpoints.
 * v2.1.0 - support new style endpoints with whole proto support
 
 ## Breaking Changes on Tx Generation
