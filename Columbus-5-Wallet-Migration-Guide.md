@@ -49,7 +49,7 @@ StdSignDoc == StdSignMsg {
 
 Please be aware that with this update, generated txbytes differ from legacy:
 
-**Generated TxHash** is not the same as `hash(sha256sum(legacyTxBytes))`.
+- **Generated TxHash** is not the same as `hash(sha256sum(legacyTxBytes))`.
 
 To generate a proper txhash offline, use proto encoding for a new proto txbytes.
 
