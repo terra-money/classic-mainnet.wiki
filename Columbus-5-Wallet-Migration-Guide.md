@@ -47,7 +47,7 @@ StdSignDoc == StdSignMsg {
 
 ### Offline TxHash Generation
 
-PLease be aware that with this update, generated txbytes differ from legacy:
+Please be aware that with this update, generated txbytes differ from legacy:
 
 **Generated TxHash** is not the same as `hash(sha256sum(legacyTxBytes))`.
 
