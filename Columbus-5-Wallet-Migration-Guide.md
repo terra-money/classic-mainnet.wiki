@@ -1,122 +1,142 @@
 # Migration Guide
 
-Columbus-5 upgrade is designed to support almost all legacy interface for legacy services, but there are inevitable core changes due to breaking changes from CosmosSDK and CosmWasm.
+Columbus-5 is designed to support almost all legacy interfaces for legacy services. However, there are inevitable core changes due to breaking changes from CosmosSDK and CosmWasm.
 
 * [CosmosSDK migration guide](https://docs.cosmos.network/master/migrations/rest.html)
 * [CosmWasm migration guide](https://github.com/terra-money/mainnet/wiki/Columbus-5-Contract-Migration-Guide)
 
 ## Breaking Changes V2
-Cosmos Team found vulnerability in legacy tx support, so they removed legacy `[POST] /txs` endpoints from [v0.44.0](https://github.com/cosmos/cosmos-sdk/releases/tag/v0.44.0).
 
-To avoid sudden big changes, Terra introduces custom endpoint `[POST] /txs` endpiont which internally converts the legacy tx to a new proto style tx with some additional inputs and broadcasts converted txs. [details](https://github.com/terra-money/core/pull/551)
+The Cosmos team found vulnerabilities in legacy tx support. To remedy this issue, they removed legacy `[POST] /txs` endpoints from [v0.44.0](https://github.com/cosmos/cosmos-sdk/releases/tag/v0.44.0).
 
-> This new feature is applied in terra.js@v2.0.8.
+### Proto Tx
+
+To avoid sudden large changes, Columbus-5 introduces the custom endpoint `[POST] /txs`. This endpoint internally converts the legacy tx to a new proto style tx with some additional inputs and then broadcasts the converted txs. See [PR 551](https://github.com/terra-money/core/pull/551) for more information.
+
+This new feature is applied in terra.js@v2.0.8:
+
 ```js
 {
   "tx": StdTx,
   "mode": "block" | "sync" | "async",
-   // Below fields are newly introduced optional arguments.
-   // To convert legacy tx to new proto tx, we need each signer's sequence number. 
-   // If this field is not given, we fetch the sequence from the chain state. Normal 
-   // users can skip this field as well, but the users who are sending tx faster than 
-   // block time need to provide this field.
+   // The following fields are newly introduced optional arguments.
+   // To convert legacy tx to new proto tx, you need each signer's sequence number.
+   // If this field is not given, fetch the sequence from the chain state.
+   // Normal users can skip this field as well.
+   // Users sending tx faster than block time must provide this field.
   "sequences": ["1", "2"],
-  "fee_granter": ""
+  "fee_granter": "",
+}
+```
+
+#### Add `timeout_height` to StdTx
+
+To use `timeout_height`, please specify `timeout_height` in your legacy StdTX:
+
+```js
+StdTx {
+...original params
+"timeout_height": "100", // block height
+}
+StdSignDoc == StdSignMsg {
+   ...original params
+   "timeout"?: "100" | undefined // if you want to use timeout_height feature, you have to define this property to sign doc before signing
 }
 ```
 
 ### Offline TxHash Generation
-You have to keep in mind that the generated txbytes will be different from the legacy one, 
-which means **Generated TxHash** will be different from `hash(sha256sum(legacyTxBytes))`.
 
-To generate a proper txhash in offline, you need to use proto encoding for a new proto txbytes.
+PLease be aware that with this update, generated txbytes differ from legacy:
 
-We are keeping the **proto** libraries in https://github.com/terra-money/terra.proto, so 
-you can use this libraries or please left issue for new language support.
+**Generated TxHash** is not the same as `hash(sha256sum(legacyTxBytes))`.
+
+To generate a proper txhash offline, use proto encoding for a new proto txbytes.
+
+We are keeping the **proto** libraries in https://github.com/terra-money/terra.proto. Use these libraries or leave issues for new language support.
 
 
 ### Terra.js
 
-* v2.0.8 - still support legacy endpoint `/txs` with other legacy query endpoints.
-* v2.1.0 - support new style endpoints with whole proto support
+- v2.0.8 - supports legacy endpoint `/txs` with other legacy query endpoints.
+- v2.1.0 - supports new style endpoints with whole proto support.
 
 ## Breaking Changes on Tx Generation
 
-If you are using terra.js, you just need to bump the version to bombay tag `$ npm i @terra-money/terra.js`.
+When using terra.js, simply bump the version to bombay tag `$ npm i @terra-money/terra.js`.
 
-Normal wallet developers only need to fix these two updates.
+Normal wallet developers must apply the following updates:
 
-#### */auth/accounts/{address}*
+1. #### /auth/accounts/{address}
 
-`coins` field removed from the response, you can use one of following endpoints to get `coins`
-* `/bank/balances/{address}` 
-* `/cosmos/bank/v1beta1/balances/{address}`
-* `/cosmos/bank/v1beta1/balances/{address}/{denom}`
+  The `coins` field is removed from the response. Use one of following endpoints to get `coins`:
+  - `/bank/balances/{address}`
+  - `/cosmos/bank/v1beta1/balances/{address}`
+  - `/cosmos/bank/v1beta1/balances/{address}/{denom}`
 
-#### */txs/estimate_fee*
+2. #### /txs/estimate_fee
 
-Request format changed to receive `BaseReq` with `msgs`
-```
-{
-   "base_req":{
-      "from":"terra1wg2mlrxdmnnkkykgqg4znky86nyrtc45q336yv",
-      "memo":"Sent via Terra Station 🚀",
-      "chain_id":"columbus-3",
-      "account_number":"0",
-      "sequence":"1",
-      "gas":"200000",
-      "gas_adjustment":"1.2",
-      "fees":[
-         {
-            "denom":"uluna",
-            "amount":"50"
-         }
-      ],
-      "simulate":false
-   },
-   "msgs":[
-      {
-         "type":"bank/MsgSend",
-         "value":{
-            "from_address":"terra1wg2mlrxdmnnkkykgqg4znky86nyrtc45q336yv",
-            "to_address":"terra14u47f8ufn2agqlpdpnfvcd2782zgnus9nslmfc",
-            "amount":[
-               {
-                  "denom":"ukrw",
-                  "amount":"10000000"
-               }
-            ]
-         }
-      }
-   ]
-}
-```
-
-Response format also changed to return `StdFee`
-```
-{
-  "fee": {
-    "gas": "string",
-    "amount": [
-      {
-        "denom": "uluna",
-        "amount": "50"
-      }
-    ]
+  The Request format is changed to receive `BaseReq` with `msgs`:
+  ```
+  {
+     "base_req":{
+        "from":"terra1wg2mlrxdmnnkkykgqg4znky86nyrtc45q336yv",
+        "memo":"Sent via Terra Station 🚀",
+        "chain_id":"columbus-3",
+        "account_number":"0",
+        "sequence":"1",
+        "gas":"200000",
+        "gas_adjustment":"1.2",
+        "fees":[
+           {
+              "denom":"uluna",
+              "amount":"50"
+           }
+        ],
+        "simulate":false
+     },
+     "msgs":[
+        {
+           "type":"bank/MsgSend",
+           "value":{
+              "from_address":"terra1wg2mlrxdmnnkkykgqg4znky86nyrtc45q336yv",
+              "to_address":"terra14u47f8ufn2agqlpdpnfvcd2782zgnus9nslmfc",
+              "amount":[
+                 {
+                    "denom":"ukrw",
+                    "amount":"10000000"
+                 }
+              ]
+           }
+        }
+     ]
   }
-}
-```
+  ```
 
-If you want to migrate the interface to new Protobuf style endpoint, you can refer https://bombay-lcd.terra.dev/swagger/
-* `/cosmos/tx/v1beta1/simulate` 
-* `/terra/tx/v1beta1/compute_tax`
+  The response format is also changed to return `StdFee`:
+  ```
+  {
+    "fee": {
+      "gas": "string",
+      "amount": [
+        {
+          "denom": "uluna",
+          "amount": "50"
+        }
+      ]
+    }
+  }
+  ```
 
+3. If you want to migrate the interface to new Protobuf style endpoint, you can refer https://bombay-lcd.terra.dev/swagger/
+- `/cosmos/tx/v1beta1/simulate`
+- `/terra/tx/v1beta1/compute_tax`
 
 ## Breaking Changes on Deposit Check
 
 ### Transfer Event Format
-`coin_received` & `coin_spent` events are added. 
-The value of `message.action` has been changed to use protobuf namespace. (e.g. formal send becomes /cosmos.bank.v1beta1.MsgSend)
+
+The `coin_received` & `coin_spent` events are added.
+The value of `message.action` has been changed to use protobuf namespace. For example, formal send becomes /cosmos.bank.v1beta1.MsgSend.
 
 ```
 {
@@ -190,7 +210,3 @@ The value of `message.action` has been changed to use protobuf namespace. (e.g. 
 ...
 }
 ```
-
-
-
-
