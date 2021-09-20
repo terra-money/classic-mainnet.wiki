@@ -30,7 +30,7 @@ This new feature is applied in terra.js@v2.0.8:
 }
 ```
 
-#### Add `timeout_height` to StdTx
+#### (optional) Add `timeout_height` to StdTx 
 
 To use `timeout_height`, please define `timeout_height` in your legacy StdTX:
 
