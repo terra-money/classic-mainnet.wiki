@@ -60,6 +60,9 @@ We are keeping the **proto** libraries in https://github.com/terra-money/terra.p
 Wallet developers and terra.js users need to update their program to use Terra's custom `/txs` end point or the new proto style `/cosmos/tx/v1beta1/txs`:
 
 - v2.0.8 - supports legacy endpoint `/txs` with other legacy query endpoints.
+   ```js
+   const response = lcd.broadcast(tx, {sequences: [100]}); // please pass optional sequences, if you keep sequence number in local.
+   ```
 - v2.1.0 - supports new style endpoints with whole proto support.
 
 ## Breaking Changes on Tx Generation
