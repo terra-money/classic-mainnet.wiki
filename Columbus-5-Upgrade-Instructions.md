@@ -11,12 +11,12 @@ The following document describes the necessary steps involved that full-node ope
 
 The export height is `4,724,000` and estimated halt time is
 ```
-Wed Sep 29 2021 20:30:00 GMT+0000 (PDT)
-Thu Sep 30 2021 03:30:00 GMT-0800 (UTC)
-Thu Sep 30 2021 12:30:00 GMT+0900 (KST)
+Wed Sep 29 2021 23:00:00 GMT-0800 (PDT)
+Thu Sep 30 2021 07:00:00 GMT+0000 (UTC)
+Thu Sep 30 2021 16:00:00 GMT+0900 (KST)
 ```
 
-estimated using an average block time of 6.8s.
+estimated using an average block time of 6.7s.
 
 ### Preliminary
 
