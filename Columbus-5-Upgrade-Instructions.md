@@ -5,7 +5,7 @@ The following document describes the necessary steps involved that full-node ope
 ### Hardware Recommendation
 * CPU: Compute Optimized 4x cores
 * Ram: 16GB (32GB to export genesis)
-* storage: 1TB
+* storage: 1.5TB
 
 ### Export Height
 
