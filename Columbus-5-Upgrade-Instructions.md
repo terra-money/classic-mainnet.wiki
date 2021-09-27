@@ -26,13 +26,13 @@ Many changes have occurred to the [Cosmos SDK Starport](https://github.com/cosmo
 
 ### Major Updates
 
-1. Bump CosmosSDK to [v0.43.0](https://github.com/cosmos/cosmos-sdk/releases/tag/v0.44.0) (Stargate)
+1. Bump CosmosSDK to [v0.44.0](https://github.com/cosmos/cosmos-sdk/releases/tag/v0.44.0) (Stargate)
 2. Bump CosmWasm to [v0.16.0](https://github.com/CosmWasm/cosmwasm/releases/tag/v0.16.0)
 3. Change seigniorage distribution logic as follow and set `reward_weight` to 1 
     1. `reward_weight` portion of the seigniorage to be burned
     2. `1-reward_weight` parameter to go to the community pool
 4. Dividend swap fees to faithful oracles instead of burn
-5. Support IBC [v1.0.0](https://github.com/cosmos/ibc-go/releases/tag/v1.0.1)
+5. Support IBC [v1.1.0](https://github.com/cosmos/ibc-go/releases/tag/v1.1.0)
 
 ### Risks
 
