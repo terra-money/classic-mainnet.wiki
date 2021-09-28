@@ -71,7 +71,7 @@ If you are not a validator, please wait util the genesis link is uploaded on [th
    Before exporting state via the following command, the terrad binary must be stopped!
 
    ```shell
-   $ terrad export --height=4460000 > columbus-4-genesis-export.json
+   $ terrad export --height=4724000 > columbus-4-genesis-export.json
    ```
 
 3. Verify the SHA256 of the (sorted) exported genesis file:
