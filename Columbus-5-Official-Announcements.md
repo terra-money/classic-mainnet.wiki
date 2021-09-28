@@ -21,7 +21,7 @@ This is a chronological list of all the official Columbus-5 announcements for Te
 
 1. [September 7, 2021](https://twitter.com/anchor_protocol/status/1435413315488927745)
 2. [September 15, 2021](https://twitter.com/anchor_protocol/status/1438311757458534403)
-3. [September 28, 2021](https://twitter.com/mirror_protocol/status/1442972339524698114)
+
 
 ## Mirror
 
@@ -29,3 +29,4 @@ This is a chronological list of all the official Columbus-5 announcements for Te
 
 1. [September 8, 2021](https://twitter.com/mirror_protocol/status/1435824860496752640)
 2. [September 13, 2021](https://twitter.com/mirror_protocol/status/1438352057660936200)
+3. [September 28, 2021](https://twitter.com/mirror_protocol/status/1442972339524698114)
