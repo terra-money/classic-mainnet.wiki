@@ -13,6 +13,7 @@ This is a chronological list of all the official Columbus-5 announcements for Te
 6. [September 20, 2021](https://twitter.com/terra_money/status/1439989225785475073)
 7. [September 27, 2021](https://twitter.com/terra_money/status/1442672076263804931)
 8. [September 27, 2021](https://twitter.com/terra_money/status/1442698932614696968)
+9. [September 28, 2021](https://twitter.com/terra_money/status/1443037721077817347)
 
 
 ## Anchor
