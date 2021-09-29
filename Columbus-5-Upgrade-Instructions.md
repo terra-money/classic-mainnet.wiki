@@ -53,7 +53,7 @@ Note: It is assumed you are currently operating a full-node running v0.4.6 of th
 If you are not a validator, please wait until the genesis link is uploaded on [this repo](https://github.com/terra-money/mainnet) and follow steps 4, 5, 8, and 9.
 
 
-1. Verify you are currently running the correct version of the Core(`v0.4.6` for 'full node' or `v0.4.6-oracle` for 'validators'):
+1. Verify you are currently running the correct version (`v0.4.6` for 'full node' or `v0.4.6-oracle` for 'validators') of the Core:
 
    ```shell
    $ terrad version --long
@@ -98,7 +98,7 @@ If you are not a validator, please wait until the genesis link is uploaded on [t
    $ git clone https://github.com/terra-money/core; cd core; git checkout v0.5.5-oracle; make install
    ```
 
-5. Verify you are currently running the correct version of the Core (`v0.5.5` for 'full node' or `v0.5.5-oracle` for 'validators' ):
+5. Verify you are currently running the correct version (`v0.5.5` for 'full node' or `v0.5.5-oracle` for 'validators' ) of the Core :
 
    ```shell
    $ terrad version --long
