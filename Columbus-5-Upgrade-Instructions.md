@@ -89,15 +89,25 @@ If you are not a validator, please wait util the genesis link is uploaded on [th
    $ git clone https://github.com/terra-money/core; cd core; git checkout v0.5.5; make install
    ```
 
-5. Verify you are currently running the correct version (v0.5.5) of the Core:
+5. Verify you are currently running the correct version (`v0.5.5` or `v0.5.5-oracle`) of the Core:
 
    ```shell
-   $ terrad version
+   $ terrad version --long
    name: terra
    server_name: terrad
    version: 0.5.5
    commit: d8e277626e74f9d6417dcd598574686882f0274c
    build_tags: netgo,ledger
+   ```
+
+   ```shell
+   $ terrad version --long
+   name: terra
+   server_name: terrad
+   version: 0.5.5-oracle
+   commit: 12b83d4e8cce79725247d277a4f18b1fa48dd97d
+   build_tags: netgo,ledger
+   go: go version go1.16.5 darwin/amd64
    ```
 
 6. Migrate exported state from columbus-4 to the new columbus-5 version:
