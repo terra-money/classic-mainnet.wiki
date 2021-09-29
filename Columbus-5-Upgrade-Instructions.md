@@ -121,7 +121,7 @@ If you are not a validator, please wait util the genesis link is uploaded on [th
 6. Migrate exported state from columbus-4 to the new columbus-5 version:
 
    ```shell
-   $ terrad migrate ./columbus-4-genesis-export.json --chain-id=columbus-5 --initial-height=4724001 --genesis-time=[PLACEHOLDER] [--replacement-cons-keys ./pubkey-replace.json] > genesis.json
+   $ terrad migrate ./columbus-4-genesis-export.json --chain-id=columbus-5 --initial-height=4724001 --genesis-time=[PLACEHOLDER] > genesis.json
    ```
 
    Genesis time should be computed relative to the blocktime of `4,724,000`. The genesis time shall be the blocktime of `4,724,000` + `90` minutes with the subseconds truncated.
