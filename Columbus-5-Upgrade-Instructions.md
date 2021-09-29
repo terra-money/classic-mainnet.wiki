@@ -155,7 +155,7 @@ If you are not a validator, please wait util the genesis link is uploaded on [th
 
 9. Update the config files:
 
-* `rest-server moved into terrad from terracli, so you need to activate this service from `[api]` section of `~/.terra/config/app.toml`.
+* `rest-server` moved into `terrad` from `terracli`, so you need to activate this service from `[api]` section of `~/.terra/config/app.toml`.
 
 ```toml
 ###############################################################################
