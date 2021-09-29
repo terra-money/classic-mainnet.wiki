@@ -213,6 +213,15 @@ pruning-keep-every = "0"
 pruning-interval = "0"
 ```
 
+10. Start terrad
+
+   ```
+   $ terrad start
+
+   # Automated audits of the genesis state can take 30-120 min using the crisis module. This can be disabled by 
+   $ terrad start --x-crisis-skip-assert-invariants
+   ```
+
 ### Breaking Changes
 For JavaScript developers: npm i -S @terra-money/terra.js@^2
 
