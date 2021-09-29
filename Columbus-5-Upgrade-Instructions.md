@@ -9,7 +9,7 @@ The following document describes the necessary steps involved that full-node ope
 
 ### Export Height
 
-The export height is `4,724,000` and estimated halt time is
+The export height is `4,724,000` and the estimated halt time is
 ```
 Wed Sep 29 2021 23:00:00 GMT-0800 (PDT)
 Thu Sep 30 2021 07:00:00 GMT+0000 (UTC)
@@ -28,7 +28,7 @@ Many changes have occurred to the [Cosmos SDK Starport](https://github.com/cosmo
 
 1. Bump CosmosSDK to [v0.44.0](https://github.com/cosmos/cosmos-sdk/releases/tag/v0.44.0) (Stargate)
 2. Bump CosmWasm to [v0.16.0](https://github.com/CosmWasm/cosmwasm/releases/tag/v0.16.0)
-3. Change seigniorage distribution logic as follow and set `reward_weight` to 1 
+3. Change seigniorage distribution logic as follows and set `reward_weight` to 1 
     1. `reward_weight` portion of the seigniorage to be burned
     2. `1-reward_weight` parameter to go to the community pool
 4. Dividend swap fees to faithful oracles instead of burn
@@ -48,11 +48,12 @@ In the event that the upgrade does not succeed, validators and operators must do
 
 ### Upgrade Procedure
 
-Note: It is assumed you are currently operation a full-node running v0.4.6 of the Terra application.
+Note: It is assumed you are currently operating a full-node running v0.4.6 of the Terra application.
 
-If you are not a validator, please wait util the genesis link is uploaded on [this repo](https://github.com/terra-money/mainnet) and follow the steps 4, 5, 8, and 9.
+If you are not a validator, please wait until the genesis link is uploaded on [this repo](https://github.com/terra-money/mainnet) and follow steps 4, 5, 8, and 9.
 
-1. Verify you are currently running the correct version (`v0.4.6` or `v0.4.6-oracle`) of the Core:
+
+1. Verify you are currently running the correct version of the Core(`v0.4.6` for 'full node' or `v0.4.6-oracle` for 'validators'):
 
    ```shell
    $ terrad version --long
@@ -97,7 +98,7 @@ If you are not a validator, please wait util the genesis link is uploaded on [th
    $ git clone https://github.com/terra-money/core; cd core; git checkout v0.5.5-oracle; make install
    ```
 
-5. Verify you are currently running the correct version (`v0.5.5` or `v0.5.5-oracle`) of the Core:
+5. Verify you are currently running the correct version of the Core (`v0.5.5` for 'full node' or `v0.5.5-oracle` for 'validators' ):
 
    ```shell
    $ terrad version --long
@@ -141,7 +142,7 @@ If you are not a validator, please wait util the genesis link is uploaded on [th
 
 8. Init terra home:
 
-   Default terrad home path changed to `~/.terra` from `~/.terrad`. Also there are a lot of configuration changes, so we recommend to reinitiate the terrad home and reconfigure the setting.
+   Default terrad home path changed to `~/.terra` from `~/.terrad`. Also there are a lot of configuration changes, so we recommend reinitiating the terrad home and reconfigure the setting.
 
    ```shell
    $ terrad init
