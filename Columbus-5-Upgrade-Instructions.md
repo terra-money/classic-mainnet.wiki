@@ -63,7 +63,6 @@ If you are not a validator, please wait util the genesis link is uploaded on [th
    commit: c39ed2804dbb625c283d1cd11fac8d3bc79ff328
    build_tags: netgo,ledger
    ```
-   Or, 
    ```
    name: terra
    server_name: terrad
