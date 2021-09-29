@@ -94,7 +94,7 @@ If you are not a validator, please wait util the genesis link is uploaded on [th
    **NOTE**: Go 1.16+ is required!
 
    ```shell
-   $ git clone https://github.com/terra-money/core; cd core; git checkout v0.5.5; make install
+   $ git clone https://github.com/terra-money/core; cd core; git checkout v0.5.5-oracle; make install
    ```
 
 5. Verify you are currently running the correct version (`v0.5.5` or `v0.5.5-oracle`) of the Core:
