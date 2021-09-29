@@ -63,6 +63,8 @@ If you are not a validator, please wait util the genesis link is uploaded on [th
    commit: c39ed2804dbb625c283d1cd11fac8d3bc79ff328
    build_tags: netgo,ledger
    ```
+   ```
+   ```
 
 2. Export existing state from the `columbus-4`:
 
