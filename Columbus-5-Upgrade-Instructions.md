@@ -52,7 +52,7 @@ Note: It is assumed you are currently operation a full-node running v0.4.6 of th
 
 If you are not a validator, please wait util the genesis link is uploaded on [this repo](https://github.com/terra-money/mainnet) and follow the steps 4, 5, 8, and 9.
 
-1. Verify you are currently running the correct version (v0.4.6) of the Core:
+1. Verify you are currently running the correct version (`v0.4.6` or `v0.4.6-oracle`) of the Core:
 
    ```shell
    $ terrad version --long
@@ -63,7 +63,14 @@ If you are not a validator, please wait util the genesis link is uploaded on [th
    commit: c39ed2804dbb625c283d1cd11fac8d3bc79ff328
    build_tags: netgo,ledger
    ```
+   Or, 
    ```
+   name: terra
+   server_name: terrad
+   client_name: terracli
+   version: 0.4.6-oracle.0
+   commit: 5b8212870250c24fdd0ecc722ed4bd0bf0038688
+   build_tags: netgo,ledger
    ```
 
 2. Export existing state from the `columbus-4`:
