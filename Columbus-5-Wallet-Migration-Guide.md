@@ -14,7 +14,7 @@ The Cosmos team found vulnerabilities in legacy tx support. To remedy this issue
 To avoid sudden large changes, Columbus-5 introduces the custom endpoint `[POST] /txs`. This endpoint internally converts the legacy tx to a new proto style tx with some additional inputs and then broadcasts the converted txs.  
 See [PR 551](https://github.com/terra-money/core/pull/551) for more information.
 
-This new feature is applied in terra.js@v2.0.8:
+This new feature is applied in terra.js@v2.0.14:
 
 ```js
 {
@@ -59,11 +59,11 @@ We are keeping the **proto** libraries in https://github.com/terra-money/terra.p
 
 Wallet developers and terra.js users need to update their program to use Terra's custom `/txs` end point or the new proto style `/cosmos/tx/v1beta1/txs`:
 
-- v2.0.8 - supports legacy endpoint `/txs` with other legacy query endpoints.
+- v2.0.14 - supports legacy endpoint `/txs` with other legacy query endpoints.
    ```js
    const response = lcd.broadcast(tx, {sequences: [100]}); // please pass optional sequences, if you keep sequence number in local.
    ```
-- v2.1.0 - supports new style endpoints with whole proto support.
+- v2.1.7 - supports new style endpoints with whole proto support.
 
 ## Breaking Changes on Tx Generation
 
