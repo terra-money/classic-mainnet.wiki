@@ -143,7 +143,7 @@ If you are not a validator, please wait until the genesis link is uploaded on [t
 
    ```shell
    $ jq -S -c -M "" genesis.json | shasum -a 256
-   [PLACEHOLDER] genesis.json
+   db3089e468fb8bf736896394d818d9bd38dd6f1d7105846bfecce5a5e3994589 genesis.json
    ```
 
 8. Init terra home:
@@ -153,7 +153,7 @@ If you are not a validator, please wait until the genesis link is uploaded on [t
    ```shell
    $ terrad init
    # If you did not follow the steps above to create Genesis.json, you will need to download genesis.json from us
-   # $ wget [PLACEHOLDER]
+   # $ wget https://columbus-genesis.s3.ap-northeast-1.amazonaws.com/columbus-5-genesis.json
    $ mv ./genesis.json ~/.terra/config/
 
    # copy old keys and addrbook.json for better genesis connection
