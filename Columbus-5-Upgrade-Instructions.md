@@ -87,7 +87,7 @@ If you are not a validator, please wait until the genesis link is uploaded on [t
 
    ```shell
    $ jq -S -c -M "" columbus-4-genesis-export.json | shasum -a 256
-   [PLACEHOLDER] columbus-4-genesis-export.json
+   87f8326c162eca8ba5a264eb02974a70d682d2092b9b7f8750b781417ca1f83f columbus-4-genesis-export.json
    ```
 
 4. At this point you now have a valid exported genesis state! All further steps now require [v0.5.5 of Core](https://github.com/terra-money/core/releases/tag/v0.5.5).
