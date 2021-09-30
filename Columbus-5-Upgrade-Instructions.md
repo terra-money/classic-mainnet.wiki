@@ -150,8 +150,8 @@ If you are not a validator, please wait until the genesis link is uploaded on [t
    # $ wget [PLACEHOLDER]
    $ mv ./genesis.json ~/.terra/config/
 
-   # only for validator nodes
-   $ cp ~/.terrad/config/node_key.json ~/.terrad/config/priv_validator_key.json ~/.terra/config/
+   # copy old keys and addrbook.json for better genesis connection
+   $ cp ~/.terrad/config/node_key.json ~/.terrad/config/priv_validator_key.json ~/.terrad/config/addrbook.json ~/.terra/config/
    ```
 
 9. Update the config files:
