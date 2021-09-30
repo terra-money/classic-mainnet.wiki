@@ -127,10 +127,16 @@ If you are not a validator, please wait until the genesis link is uploaded on [t
 
    Genesis time should be computed relative to the blocktime of `4,724,000`. The genesis time shall be the blocktime of `4,724,000` + `90` minutes with the subseconds truncated.
 
-   An example shell command(tested on OS X Big Sur) to compute this value is:
+   An example shell commands to compute this value are:
 
+   * Mac
    ```shell
    $ curl http://public-node.terra.dev:26657/block\?height\=4724000 | jq -r '.result["block"]["header"]["time"]'|xargs -0 date -v +90M  -j  -f "%Y-%m-%dT%H:%M:%S" +"%Y-%m-%dT%H:%M:%SZ"
+   ```
+
+   * Linux
+   ```shell
+   $ date -d "$(curl http://public-node.terra.dev:26657/block\?height\=4724000 | jq -r '.result["block"]["header"]["time"]') +90 minutes" +"%Y-%m-%dT%H:%M:%SZ"
    ```
 
 7. Verify the SHA256 of the final genesis JSON:
