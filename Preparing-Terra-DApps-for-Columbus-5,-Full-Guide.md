@@ -407,7 +407,7 @@ Bombay can also be used to deploy and test new contracts. Contract deployment an
     await terra.tx.broadcast(tx);
     ```
 
-Check out this [handy gist](https://www.notion.so/33d8c9ddb6a9afb2c55edc07c5e07254) for some helpers to:
+Check out this [handy gist](https://gist.github.com/csanti/33d8c9ddb6a9afb2c55edc07c5e07254) for some helpers to:
 
 - Store code
 - Instantiate contract
