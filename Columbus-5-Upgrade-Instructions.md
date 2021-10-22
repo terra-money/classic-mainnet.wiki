@@ -104,8 +104,8 @@ If you are not a validator, please wait until the genesis link is uploaded on [t
    $ terrad version --long
    name: terra
    server_name: terrad
-   version: 0.5.5
-   commit: d8e277626e74f9d6417dcd598574686882f0274c
+   version: 0.5.9
+   commit: 6235f92a101d203fddd26abc6c64799c546f7716
    build_tags: netgo,ledger
    ```
 
@@ -113,8 +113,8 @@ If you are not a validator, please wait until the genesis link is uploaded on [t
    $ terrad version --long
    name: terra
    server_name: terrad
-   version: 0.5.5-oracle
-   commit: 12b83d4e8cce79725247d277a4f18b1fa48dd97d
+   version: 0.5.9-oracle
+   commit: c46130400740fa9a83cfe3dc5acc591fbd47b332
    build_tags: netgo,ledger
    go: go version go1.16.5 darwin/amd64
    ```
@@ -214,7 +214,7 @@ index-events = []
 # The minimum gas prices a validator is willing to accept for processing a
 # transaction. A transaction's fees must meet the minimum of any denomination
 # specified in this config (e.g. 0.25token1;0.0001token2).
-minimum-gas-prices = "0.013199uluna,0.38uusd,0.527101uaud,0.481912ucad,0.347244uchf,2.455638ucny,2.402775udkk,0.323109ueur,0.276745ugbp,2.950842uhkd,5450.0uidr,28.085651uinr,41.68797ujpy,443.515327ukrw,1061.675585umnt,3.314161unok,19.0uphp,0.267408usdr,3.314161usek,0.514572usgd,12.581803uthb"
+minimum-gas-prices = "0.01133uluna,0.15uusd,0.104938usdr,169.77ukrw,428.571umnt,0.125ueur,0.98ucny,16.37ujpy,0.11ugbp,10.88uinr,0.19ucad,0.14uchf,0.19uaud,0.2usgd,4.62uthb,1.25usek,1.25unok,0.9udkk,2180.0uidr,7.6uphp,1.17uhkd"
 
 # default: the last 100 states are kept in addition to every 500th state; pruning at 10 block intervals
 # nothing: all historic states will be saved, nothing will be deleted (i.e. archiving node)
